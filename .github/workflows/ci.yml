@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run strict privacy sanitizer
+        run: python scripts/sanitize_report.py --repo . --strict
+      - name: Smoke synthetic install cycle
+        run: |
+          $tmp = Join-Path $env:RUNNER_TEMP "agent-stack-smoke"
+          python scripts/install_core.py --dry-run --profile-root $tmp --clients claude,codex,copilot,antigravity --brain markdown
+          python scripts/install_core.py --profile-root $tmp --clients claude,codex,copilot,antigravity --brain markdown
+          python scripts/doctor.py --profile-root $tmp --json
+          python scripts/install_core.py --profile-root $tmp --clients claude,codex,copilot,antigravity --brain markdown
+          python scripts/install_core.py --profile-root $tmp --uninstall

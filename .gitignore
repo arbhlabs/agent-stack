@@ -1,0 +1,30 @@
+# Byte-compiled / Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# Node / Remotion
+node_modules/
+demo/remotion/build/
+demo/remotion/.remotion/
+
+# Build / staging outputs
+out/
+dist/
+*.log
+*.tmp
+*.bak
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local private skills or checkpoints (never committed)
+private-skills/
+checkpoints/
+.agent-stack-local/

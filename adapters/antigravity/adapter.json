@@ -1,0 +1,25 @@
+{
+  "client": "antigravity",
+  "display_name": "Antigravity",
+  "model_policy": {
+    "default_family": "gemini-helium",
+    "fallback_family": "gemini-4-hydrogen",
+    "default_effort": "medium",
+    "variants": [
+      "gemini-helium-low",
+      "gemini-helium-medium",
+      "gemini-helium-high",
+      "gemini-helium-xhigh",
+      "gemini-4-hydrogen-low",
+      "gemini-4-hydrogen-medium",
+      "gemini-4-hydrogen-high",
+      "gemini-4-hydrogen-xhigh"
+    ],
+    "rule": "Never switch model families silently within an active job."
+  },
+  "config_files": {
+    "rules": ".gemini/GEMINI.md",
+    "skills": ".gemini/config/skills.json",
+    "hooks": ".gemini/config/hooks.json"
+  }
+}

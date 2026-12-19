@@ -1,0 +1,345 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "total": 26.74,
+  "vo_duration": 23.344,
+  "scenes": {
+    "messy_end": 2.4,
+    "install_end": 6.4,
+    "brain_end": 10.2,
+    "metric_end": 15.2,
+    "doctor_end": 19.6,
+    "sanitizer_end": 23.139999999999997
+  },
+  "drop_time": 10.2,
+  "words": [
+    {
+      "word": "Every",
+      "start": 0.02,
+      "end": 0.344
+    },
+    {
+      "word": "AI",
+      "start": 0.357,
+      "end": 0.621
+    },
+    {
+      "word": "tool",
+      "start": 0.633,
+      "end": 0.921
+    },
+    {
+      "word": "made",
+      "start": 0.933,
+      "end": 1.126
+    },
+    {
+      "word": "me",
+      "start": 1.138,
+      "end": 1.27
+    },
+    {
+      "word": "rebuild",
+      "start": 1.282,
+      "end": 1.655
+    },
+    {
+      "word": "the",
+      "start": 1.667,
+      "end": 1.727
+    },
+    {
+      "word": "same",
+      "start": 1.739,
+      "end": 2.027
+    },
+    {
+      "word": "brain",
+      "start": 2.039,
+      "end": 2.412
+    },
+    {
+      "word": "So",
+      "start": 2.758,
+      "end": 3.047
+    },
+    {
+      "word": "I",
+      "start": 3.059,
+      "end": 3.119
+    },
+    {
+      "word": "packaged",
+      "start": 3.131,
+      "end": 3.564
+    },
+    {
+      "word": "it",
+      "start": 3.576,
+      "end": 3.696
+    },
+    {
+      "word": "One",
+      "start": 4.045,
+      "end": 4.261
+    },
+    {
+      "word": "installer",
+      "start": 4.273,
+      "end": 4.754
+    },
+    {
+      "word": "gives",
+      "start": 4.766,
+      "end": 4.97
+    },
+    {
+      "word": "Claude",
+      "start": 4.982,
+      "end": 5.475
+    },
+    {
+      "word": "Codex",
+      "start": 5.763,
+      "end": 6.388
+    },
+    {
+      "word": "Copilot",
+      "start": 6.569,
+      "end": 7.182
+    },
+    {
+      "word": "and",
+      "start": 7.494,
+      "end": 7.578
+    },
+    {
+      "word": "Antigravity",
+      "start": 7.59,
+      "end": 8.287
+    },
+    {
+      "word": "the",
+      "start": 8.299,
+      "end": 8.383
+    },
+    {
+      "word": "same",
+      "start": 8.396,
+      "end": 8.696
+    },
+    {
+      "word": "skills",
+      "start": 8.708,
+      "end": 9.201
+    },
+    {
+      "word": "notes",
+      "start": 9.369,
+      "end": 9.802
+    },
+    {
+      "word": "checkpoints",
+      "start": 10.018,
+      "end": 10.643
+    },
+    {
+      "word": "and",
+      "start": 10.775,
+      "end": 10.907
+    },
+    {
+      "word": "guardrails",
+      "start": 10.919,
+      "end": 11.605
+    },
+    {
+      "word": "One",
+      "start": 11.953,
+      "end": 12.23
+    },
+    {
+      "word": "real",
+      "start": 12.242,
+      "end": 12.47
+    },
+    {
+      "word": "Antigravity",
+      "start": 12.482,
+      "end": 13.203
+    },
+    {
+      "word": "smoke",
+      "start": 13.215,
+      "end": 13.588
+    },
+    {
+      "word": "test",
+      "start": 13.6,
+      "end": 13.9
+    },
+    {
+      "word": "dropped",
+      "start": 13.912,
+      "end": 14.201
+    },
+    {
+      "word": "by",
+      "start": 14.213,
+      "end": 14.357
+    },
+    {
+      "word": "10,907",
+      "start": 14.369,
+      "end": 15.859
+    },
+    {
+      "word": "tokens",
+      "start": 15.871,
+      "end": 16.412
+    },
+    {
+      "word": "It",
+      "start": 16.761,
+      "end": 16.929
+    },
+    {
+      "word": "installs",
+      "start": 16.941,
+      "end": 17.566
+    },
+    {
+      "word": "checks",
+      "start": 17.819,
+      "end": 18.095
+    },
+    {
+      "word": "itself",
+      "start": 18.107,
+      "end": 18.552
+    },
+    {
+      "word": "and",
+      "start": 18.864,
+      "end": 18.948
+    },
+    {
+      "word": "rolls",
+      "start": 18.96,
+      "end": 19.285
+    },
+    {
+      "word": "back",
+      "start": 19.297,
+      "end": 19.501
+    },
+    {
+      "word": "cleanly",
+      "start": 19.513,
+      "end": 19.946
+    },
+    {
+      "word": "Download",
+      "start": 20.295,
+      "end": 20.739
+    },
+    {
+      "word": "Agent",
+      "start": 20.751,
+      "end": 21.04
+    },
+    {
+      "word": "Stack",
+      "start": 21.052,
+      "end": 21.472
+    },
+    {
+      "word": "Your",
+      "start": 21.821,
+      "end": 22.037
+    },
+    {
+      "word": "workflow",
+      "start": 22.049,
+      "end": 22.434
+    },
+    {
+      "word": "follows",
+      "start": 22.446,
+      "end": 22.999
+    }
+  ],
+  "captions": [
+    {
+      "text": "Every AI tool made",
+      "start": 0.02,
+      "end": 1.118
+    },
+    {
+      "text": "me rebuild the same",
+      "start": 1.138,
+      "end": 2.019
+    },
+    {
+      "text": "brain So I packaged",
+      "start": 2.039,
+      "end": 3.556
+    },
+    {
+      "text": "it One installer gives",
+      "start": 3.576,
+      "end": 4.962
+    },
+    {
+      "text": "Claude Codex Copilot and",
+      "start": 4.982,
+      "end": 7.57
+    },
+    {
+      "text": "Antigravity the same skills",
+      "start": 7.59,
+      "end": 9.201
+    },
+    {
+      "text": "notes checkpoints and",
+      "start": 9.369,
+      "end": 10.899
+    },
+    {
+      "text": "guardrails One real",
+      "start": 10.919,
+      "end": 12.462
+    },
+    {
+      "text": "Antigravity smoke test",
+      "start": 12.482,
+      "end": 13.892
+    },
+    {
+      "text": "dropped by 10,907 tokens",
+      "start": 13.912,
+      "end": 16.412
+    },
+    {
+      "text": "It installs checks itself",
+      "start": 16.761,
+      "end": 18.552
+    },
+    {
+      "text": "and rolls back cleanly",
+      "start": 18.864,
+      "end": 19.946
+    },
+    {
+      "text": "Download Agent Stack Your",
+      "start": 20.295,
+      "end": 22.029
+    },
+    {
+      "text": "workflow follows",
+      "start": 22.049,
+      "end": 22.999
+    }
+  ]
+}

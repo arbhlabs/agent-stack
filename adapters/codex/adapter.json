@@ -1,0 +1,8 @@
+{
+  "client": "codex",
+  "display_name": "Codex",
+  "config_files": {
+    "rules": ".codex/AGENTS.md",
+    "skills_dir": ".agents/skills"
+  }
+}

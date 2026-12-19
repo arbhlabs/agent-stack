@@ -1,0 +1,9 @@
+{
+  "name": "agent-stack-demo-remotion",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "bundle": "remotion bundle src/index.ts --out-dir build",
+    "render": "remotion render build Reel ../out/agent_stack_video.mp4"
+  }
+}

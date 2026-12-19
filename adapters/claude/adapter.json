@@ -1,0 +1,9 @@
+{
+  "client": "claude",
+  "display_name": "Claude Code",
+  "config_files": {
+    "rules": ".claude/CLAUDE.md",
+    "skills_dir": ".claude/skills",
+    "settings": ".claude/settings.json"
+  }
+}

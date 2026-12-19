@@ -1,0 +1,25 @@
+{
+  "name": "agent-stack",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One installer for shared AI-agent skills, memory, checkpoints, and guardrails across Claude, Codex, Copilot, and Antigravity.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arbhlabs/agent-stack.git"
+  },
+  "scripts": {
+    "test": "python -m unittest discover -s tests -v",
+    "sanitize": "python scripts/sanitize_report.py --repo . --strict",
+    "doctor": "python scripts/doctor.py"
+  },
+  "keywords": [
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "github-copilot",
+    "antigravity",
+    "obsidian",
+    "developer-tools"
+  ]
+}

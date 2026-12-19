@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""GitHub Copilot lifecycle hook bridge for Agent Stack."""
+
+from __future__ import annotations
+
+import json
+import os
+import pathlib
+import sys
+from typing import Any
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from core import checkpoint_engine  # noqa: E402
+
+
+def handle_payload(
+    payload: dict[str, Any],
+    *,
+    vault: pathlib.Path,
+    brain_context_path: pathlib.Path | None = None,
+) -> dict[str, Any]:
+    return checkpoint_engine.handle_event(
+        payload,
+        vault=vault,
+        client="copilot",
+        brain_context_path=brain_context_path,
+    )
+
+
+def main() -> int:
+    try:
+        vault = pathlib.Path(os.environ.get("AGENT_STACK_BRAIN", pathlib.Path.home() / "AgentStackBrain"))
+        payload = json.load(sys.stdin)
+        if not isinstance(payload, dict):
+            raise TypeError("hook input must be a JSON object")
+        print(json.dumps(handle_payload(payload, vault=vault), ensure_ascii=False))
+        return 0
+    except Exception as error:
+        print(f"Agent Stack Copilot hook failed open: {type(error).__name__}", file=sys.stderr)
+        print("{}")
+        return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

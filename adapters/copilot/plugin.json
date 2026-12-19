@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agent-stack",
+  "description": "Portable local checkpoints and compact Brain context for GitHub Copilot.",
+  "version": "0.1.0",
+  "author": {
+    "name": "ARBH Labs"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-stack",
+    "checkpoints",
+    "brain",
+    "skills"
+  ]
+}
