@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build timeline.json and SRT captions from word_timings.json."""
+"""Build 948-frame timeline.json and sparse phrase SRT captions from word_timings.json."""
 
 from __future__ import annotations
 
@@ -10,6 +10,44 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
 REMOTION_SRC = ROOT / "remotion" / "src"
 REMOTION_SRC.mkdir(parents=True, exist_ok=True)
+
+FPS = 30
+FRAMES = 948
+TOTAL_S = 31.600  # 948 / 30
+SOURCE_START = 45.720090
+SOURCE_END = 77.299090
+
+# Exact measured markers from REEL-MR-POPULAR-RESEARCH.md
+MARKERS = {
+    "hook": 0,
+    "setup_1": 82,
+    "setup_2": 164,
+    "setup_3": 245,
+    "setup_4": 327,
+    "backspin_1_start": 400,
+    "impact_1": 429,
+    "echo": 491,
+    "scope_wipe": 573,
+    "dominant_impact": 654,
+    "mechanism_match": 736,
+    "stutter": 818,
+    "texture_hold": 859,
+    "backspin_2_start": 900,
+    "terminal_impact": 920,
+    "loop_end": 947,
+}
+
+# Clean sparse display captions (not duplicating raw spoken numbers verbatim with clutter)
+CAPTION_SPECS = [
+    ("hook", "Why did the same Antigravity request\nuse 10,907 fewer tokens?", "10,907 fewer tokens"),
+    ("problem", "Four AI tools kept reloading\nthe same instructions.", "same instructions"),
+    ("partial_payoff", "One shared brain —\nbut that’s not the token answer.", "not the token answer"),
+    ("reopen", "Same task.\nDifferent startup context.", "Different startup context"),
+    ("proof", "One Windows no-tool test:\n31,202 → 20,295 tokens (12 plugins off).", "31,202 → 20,295"),
+    ("mechanism", "Matched skills load. Rules point deeper.\nCheckpoints restore once.", "Checkpoints restore once"),
+    ("doctor", "Checks itself.\nRestores your originals.", "Restores your originals"),
+    ("cta", "Agent Stack.\nYour workflow follows.", "Your workflow follows"),
+]
 
 
 def fmt_srt_time(seconds: float) -> str:
@@ -23,81 +61,60 @@ def fmt_srt_time(seconds: float) -> str:
     return f"{hh:02d}:{mm:02d}:{ss:02d},{ms:03d}"
 
 
-def chunk_words(words: list[dict[str, object]], max_words: int = 4, max_chars: int = 28) -> list[dict[str, object]]:
-    captions: list[dict[str, object]] = []
-    buf: list[dict[str, object]] = []
-    for w in words:
-        text = str(w["word"]).strip()
-        if not text:
-            continue
-        candidate = " ".join([str(x["word"]) for x in buf] + [text])
-        prev_end = float(buf[-1]["end"]) if buf else float(w["start"])
-        gap = float(w["start"]) - prev_end
-        if buf and (len(buf) >= max_words or len(candidate) > max_chars or gap > 0.35):
-            captions.append(
-                {
-                    "text": " ".join(str(x["word"]) for x in buf),
-                    "start": round(float(buf[0]["start"]), 3),
-                    "end": round(float(buf[-1]["end"]), 3),
-                }
-            )
-            buf = []
-        buf.append(w)
-    if buf:
-        captions.append(
-            {
-                "text": " ".join(str(x["word"]) for x in buf),
-                "start": round(float(buf[0]["start"]), 3),
-                "end": round(float(buf[-1]["end"]), 3),
-            }
-        )
-    # Prevent consecutive captions from touching/overlapping
-    for i in range(len(captions) - 1):
-        nxt_start = float(captions[i + 1]["start"])
-        if float(captions[i]["end"]) > nxt_start - 0.02:
-            captions[i]["end"] = round(max(float(captions[i]["start"]) + 0.05, nxt_start - 0.02), 3)
-    return captions
-
-
 def main() -> int:
     data = json.loads((OUT / "word_timings.json").read_text(encoding="utf-8"))
+    beats = {b["beat"]: b for b in data["beats"]}
     words = data["words"]
-    vo_duration = float(data["vo_duration"])
-    # Hold final end-card for at least 3.0 s after voice ends; clamp total in 25..35 s.
-    total = round(max(25.0, min(35.0, vo_duration + 3.4)), 2)
 
-    captions = chunk_words(words)
+    captions: list[dict[str, object]] = []
+    for beat_id, display_text, highlight in CAPTION_SPECS:
+        b = beats[beat_id]
+        start = round(float(b["start"]), 3)
+        end = round(min(TOTAL_S - 0.12, float(b["end"]) + 0.08), 3)
+        captions.append(
+            {
+                "beat": beat_id,
+                "start": start,
+                "end": end,
+                "text": display_text,
+                "highlight": highlight,
+            }
+        )
+
+    # Ensure strictly monotonic non-overlapping cues
+    for i in range(len(captions) - 1):
+        nxt_start = float(captions[i + 1]["start"])
+        if float(captions[i]["end"]) > nxt_start - 0.05:
+            captions[i]["end"] = round(max(float(captions[i]["start"]) + 0.1, nxt_start - 0.05), 3)
 
     timeline = {
-        "fps": 30,
+        "fps": FPS,
         "width": 1080,
         "height": 1920,
-        "total": total,
-        "vo_duration": vo_duration,
-        "scenes": {
-            "messy_end": 2.4,
-            "install_end": 6.4,
-            "brain_end": 10.2,
-            "metric_end": 15.2,
-            "doctor_end": 19.6,
-            "sanitizer_end": min(total - 3.6, 23.2),
+        "durationInFrames": FRAMES,
+        "total": TOTAL_S,
+        "source_window": {
+            "start_s": SOURCE_START,
+            "end_s": SOURCE_END,
+            "length_s": round(SOURCE_END - SOURCE_START, 6),
         },
-        "drop_time": 10.2,
-        "words": words,
+        "markers": MARKERS,
+        "beats": data["beats"],
         "captions": captions,
+        "words": words,
     }
 
     (REMOTION_SRC / "timeline.json").write_text(json.dumps(timeline, indent=2) + "\n", encoding="utf-8")
 
     srt_lines: list[str] = []
-    for idx, cap in enumerate(captions, start=1):
+    for idx, c in enumerate(captions, start=1):
         srt_lines.append(str(idx))
-        srt_lines.append(f"{fmt_srt_time(float(cap['start']))} --> {fmt_srt_time(float(cap['end']))}")
-        srt_lines.append(str(cap["text"]))
+        srt_lines.append(f"{fmt_srt_time(float(c['start']))} --> {fmt_srt_time(float(c['end']))}")
+        srt_lines.append(str(c["text"]).replace("\n", " "))
         srt_lines.append("")
-    (OUT / "agent_stack_launch.srt").write_text("\n".join(srt_lines), encoding="utf-8")
+    (OUT / "agent_stack_reel_v2.srt").write_text("\n".join(srt_lines), encoding="utf-8")
 
-    print(f"build_timeline: OK (total={total:.2f}s, vo={vo_duration:.2f}s, captions={len(captions)})")
+    print(f"build_timeline v2: OK ({FRAMES}f / {TOTAL_S:.3f}s, {len(captions)} phrase captions)")
     return 0
 
 

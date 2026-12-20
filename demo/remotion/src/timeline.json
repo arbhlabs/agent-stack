@@ -2,344 +2,729 @@
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "total": 26.74,
-  "vo_duration": 23.344,
-  "scenes": {
-    "messy_end": 2.4,
-    "install_end": 6.4,
-    "brain_end": 10.2,
-    "metric_end": 15.2,
-    "doctor_end": 19.6,
-    "sanitizer_end": 23.139999999999997
+  "durationInFrames": 948,
+  "total": 31.6,
+  "source_window": {
+    "start_s": 45.72009,
+    "end_s": 77.29909,
+    "length_s": 31.579
   },
-  "drop_time": 10.2,
-  "words": [
+  "markers": {
+    "hook": 0,
+    "setup_1": 82,
+    "setup_2": 164,
+    "setup_3": 245,
+    "setup_4": 327,
+    "backspin_1_start": 400,
+    "impact_1": 429,
+    "echo": 491,
+    "scope_wipe": 573,
+    "dominant_impact": 654,
+    "mechanism_match": 736,
+    "stutter": 818,
+    "texture_hold": 859,
+    "backspin_2_start": 900,
+    "terminal_impact": 920,
+    "loop_end": 947
+  },
+  "beats": [
     {
-      "word": "Every",
-      "start": 0.02,
-      "end": 0.344
+      "beat": "hook",
+      "start": 0.0,
+      "end": 4.238,
+      "duration": 4.238,
+      "text": "Why did the same Antigravity request use ten thousand nine hundred seven fewer tokens?"
     },
     {
-      "word": "AI",
-      "start": 0.357,
-      "end": 0.621
+      "beat": "problem",
+      "start": 4.378,
+      "end": 6.874,
+      "duration": 2.496,
+      "text": "Four AI tools were reloading the same instructions."
     },
     {
-      "word": "tool",
-      "start": 0.633,
-      "end": 0.921
+      "beat": "partial_payoff",
+      "start": 7.014,
+      "end": 10.797,
+      "duration": 3.783,
+      "text": "One installer gave them a shared brain. But that is not the token answer."
     },
     {
-      "word": "made",
-      "start": 0.933,
-      "end": 1.126
+      "beat": "reopen",
+      "start": 11.0,
+      "end": 14.179,
+      "duration": 3.179,
+      "text": "What changed was not the task. It was what reached the model."
     },
     {
-      "word": "me",
-      "start": 1.138,
-      "end": 1.27
+      "beat": "proof",
+      "start": 14.4,
+      "end": 22.551,
+      "duration": 8.151,
+      "text": "In one Windows smoke test, the same request went from thirty-one thousand two hundred two to twenty thousand two hundred ninety-five. Twelve unrelated plugins were disabled."
     },
     {
-      "word": "rebuild",
-      "start": 1.282,
-      "end": 1.655
+      "beat": "mechanism",
+      "start": 22.691,
+      "end": 27.022,
+      "duration": 4.331,
+      "text": "Only matched skills load. Compact rules point deeper. Checkpoints restore once."
     },
     {
-      "word": "the",
-      "start": 1.667,
-      "end": 1.727
+      "beat": "doctor",
+      "start": 27.162,
+      "end": 29.164,
+      "duration": 2.002,
+      "text": "It checks itself and restores your originals."
     },
     {
-      "word": "same",
-      "start": 1.739,
-      "end": 2.027
-    },
-    {
-      "word": "brain",
-      "start": 2.039,
-      "end": 2.412
-    },
-    {
-      "word": "So",
-      "start": 2.758,
-      "end": 3.047
-    },
-    {
-      "word": "I",
-      "start": 3.059,
-      "end": 3.119
-    },
-    {
-      "word": "packaged",
-      "start": 3.131,
-      "end": 3.564
-    },
-    {
-      "word": "it",
-      "start": 3.576,
-      "end": 3.696
-    },
-    {
-      "word": "One",
-      "start": 4.045,
-      "end": 4.261
-    },
-    {
-      "word": "installer",
-      "start": 4.273,
-      "end": 4.754
-    },
-    {
-      "word": "gives",
-      "start": 4.766,
-      "end": 4.97
-    },
-    {
-      "word": "Claude",
-      "start": 4.982,
-      "end": 5.475
-    },
-    {
-      "word": "Codex",
-      "start": 5.763,
-      "end": 6.388
-    },
-    {
-      "word": "Copilot",
-      "start": 6.569,
-      "end": 7.182
-    },
-    {
-      "word": "and",
-      "start": 7.494,
-      "end": 7.578
-    },
-    {
-      "word": "Antigravity",
-      "start": 7.59,
-      "end": 8.287
-    },
-    {
-      "word": "the",
-      "start": 8.299,
-      "end": 8.383
-    },
-    {
-      "word": "same",
-      "start": 8.396,
-      "end": 8.696
-    },
-    {
-      "word": "skills",
-      "start": 8.708,
-      "end": 9.201
-    },
-    {
-      "word": "notes",
-      "start": 9.369,
-      "end": 9.802
-    },
-    {
-      "word": "checkpoints",
-      "start": 10.018,
-      "end": 10.643
-    },
-    {
-      "word": "and",
-      "start": 10.775,
-      "end": 10.907
-    },
-    {
-      "word": "guardrails",
-      "start": 10.919,
-      "end": 11.605
-    },
-    {
-      "word": "One",
-      "start": 11.953,
-      "end": 12.23
-    },
-    {
-      "word": "real",
-      "start": 12.242,
-      "end": 12.47
-    },
-    {
-      "word": "Antigravity",
-      "start": 12.482,
-      "end": 13.203
-    },
-    {
-      "word": "smoke",
-      "start": 13.215,
-      "end": 13.588
-    },
-    {
-      "word": "test",
-      "start": 13.6,
-      "end": 13.9
-    },
-    {
-      "word": "dropped",
-      "start": 13.912,
-      "end": 14.201
-    },
-    {
-      "word": "by",
-      "start": 14.213,
-      "end": 14.357
-    },
-    {
-      "word": "10,907",
-      "start": 14.369,
-      "end": 15.859
-    },
-    {
-      "word": "tokens",
-      "start": 15.871,
-      "end": 16.412
-    },
-    {
-      "word": "It",
-      "start": 16.761,
-      "end": 16.929
-    },
-    {
-      "word": "installs",
-      "start": 16.941,
-      "end": 17.566
-    },
-    {
-      "word": "checks",
-      "start": 17.819,
-      "end": 18.095
-    },
-    {
-      "word": "itself",
-      "start": 18.107,
-      "end": 18.552
-    },
-    {
-      "word": "and",
-      "start": 18.864,
-      "end": 18.948
-    },
-    {
-      "word": "rolls",
-      "start": 18.96,
-      "end": 19.285
-    },
-    {
-      "word": "back",
-      "start": 19.297,
-      "end": 19.501
-    },
-    {
-      "word": "cleanly",
-      "start": 19.513,
-      "end": 19.946
-    },
-    {
-      "word": "Download",
-      "start": 20.295,
-      "end": 20.739
-    },
-    {
-      "word": "Agent",
-      "start": 20.751,
-      "end": 21.04
-    },
-    {
-      "word": "Stack",
-      "start": 21.052,
-      "end": 21.472
-    },
-    {
-      "word": "Your",
-      "start": 21.821,
-      "end": 22.037
-    },
-    {
-      "word": "workflow",
-      "start": 22.049,
-      "end": 22.434
-    },
-    {
-      "word": "follows",
-      "start": 22.446,
-      "end": 22.999
+      "beat": "cta",
+      "start": 29.304,
+      "end": 31.327,
+      "duration": 2.023,
+      "text": "Agent Stack. Your workflow follows."
     }
   ],
   "captions": [
     {
-      "text": "Every AI tool made",
-      "start": 0.02,
-      "end": 1.118
+      "beat": "hook",
+      "start": 0.0,
+      "end": 4.318,
+      "text": "Why did the same Antigravity request\nuse 10,907 fewer tokens?",
+      "highlight": "10,907 fewer tokens"
     },
     {
-      "text": "me rebuild the same",
-      "start": 1.138,
-      "end": 2.019
+      "beat": "problem",
+      "start": 4.378,
+      "end": 6.954,
+      "text": "Four AI tools kept reloading\nthe same instructions.",
+      "highlight": "same instructions"
     },
     {
-      "text": "brain So I packaged",
-      "start": 2.039,
-      "end": 3.556
+      "beat": "partial_payoff",
+      "start": 7.014,
+      "end": 10.877,
+      "text": "One shared brain \u2014\nbut that\u2019s not the token answer.",
+      "highlight": "not the token answer"
     },
     {
-      "text": "it One installer gives",
-      "start": 3.576,
-      "end": 4.962
+      "beat": "reopen",
+      "start": 11.0,
+      "end": 14.259,
+      "text": "Same task.\nDifferent startup context.",
+      "highlight": "Different startup context"
     },
     {
-      "text": "Claude Codex Copilot and",
-      "start": 4.982,
-      "end": 7.57
+      "beat": "proof",
+      "start": 14.4,
+      "end": 22.631,
+      "text": "One Windows no-tool test:\n31,202 \u2192 20,295 tokens (12 plugins off).",
+      "highlight": "31,202 \u2192 20,295"
     },
     {
-      "text": "Antigravity the same skills",
-      "start": 7.59,
-      "end": 9.201
+      "beat": "mechanism",
+      "start": 22.691,
+      "end": 27.102,
+      "text": "Matched skills load. Rules point deeper.\nCheckpoints restore once.",
+      "highlight": "Checkpoints restore once"
     },
     {
-      "text": "notes checkpoints and",
-      "start": 9.369,
-      "end": 10.899
+      "beat": "doctor",
+      "start": 27.162,
+      "end": 29.244,
+      "text": "Checks itself.\nRestores your originals.",
+      "highlight": "Restores your originals"
     },
     {
-      "text": "guardrails One real",
-      "start": 10.919,
-      "end": 12.462
+      "beat": "cta",
+      "start": 29.304,
+      "end": 31.407,
+      "text": "Agent Stack.\nYour workflow follows.",
+      "highlight": "Your workflow follows"
+    }
+  ],
+  "words": [
+    {
+      "word": "Why",
+      "start": 0.012,
+      "end": 0.19,
+      "beat": "hook"
     },
     {
-      "text": "Antigravity smoke test",
-      "start": 12.482,
-      "end": 13.892
+      "word": "did",
+      "start": 0.201,
+      "end": 0.305,
+      "beat": "hook"
     },
     {
-      "text": "dropped by 10,907 tokens",
-      "start": 13.912,
-      "end": 16.412
+      "word": "the",
+      "start": 0.316,
+      "end": 0.389,
+      "beat": "hook"
     },
     {
-      "text": "It installs checks itself",
-      "start": 16.761,
-      "end": 18.552
+      "word": "same",
+      "start": 0.399,
+      "end": 0.661,
+      "beat": "hook"
     },
     {
-      "text": "and rolls back cleanly",
-      "start": 18.864,
-      "end": 19.946
+      "word": "Antigravity",
+      "start": 0.702,
+      "end": 1.382,
+      "beat": "hook"
     },
     {
-      "text": "Download Agent Stack Your",
-      "start": 20.295,
-      "end": 22.029
+      "word": "request",
+      "start": 1.393,
+      "end": 1.769,
+      "beat": "hook"
     },
     {
-      "text": "workflow follows",
-      "start": 22.049,
-      "end": 22.999
+      "word": "use",
+      "start": 1.78,
+      "end": 1.957,
+      "beat": "hook"
+    },
+    {
+      "word": "ten",
+      "start": 1.967,
+      "end": 2.166,
+      "beat": "hook"
+    },
+    {
+      "word": "thousand",
+      "start": 2.176,
+      "end": 2.594,
+      "beat": "hook"
+    },
+    {
+      "word": "nine",
+      "start": 2.605,
+      "end": 2.835,
+      "beat": "hook"
+    },
+    {
+      "word": "hundred",
+      "start": 2.846,
+      "end": 3.17,
+      "beat": "hook"
+    },
+    {
+      "word": "seven",
+      "start": 3.18,
+      "end": 3.442,
+      "beat": "hook"
+    },
+    {
+      "word": "fewer",
+      "start": 3.452,
+      "end": 3.724,
+      "beat": "hook"
+    },
+    {
+      "word": "tokens",
+      "start": 3.734,
+      "end": 4.184,
+      "beat": "hook"
+    },
+    {
+      "word": "Four",
+      "start": 4.39,
+      "end": 4.683,
+      "beat": "problem"
+    },
+    {
+      "word": "AI",
+      "start": 4.714,
+      "end": 4.944,
+      "beat": "problem"
+    },
+    {
+      "word": "tools",
+      "start": 4.955,
+      "end": 5.321,
+      "beat": "problem"
+    },
+    {
+      "word": "were",
+      "start": 5.331,
+      "end": 5.467,
+      "beat": "problem"
+    },
+    {
+      "word": "reloading",
+      "start": 5.478,
+      "end": 5.822,
+      "beat": "problem"
+    },
+    {
+      "word": "the",
+      "start": 5.833,
+      "end": 5.896,
+      "beat": "problem"
+    },
+    {
+      "word": "same",
+      "start": 5.907,
+      "end": 6.158,
+      "beat": "problem"
+    },
+    {
+      "word": "instructions",
+      "start": 6.167,
+      "end": 6.826,
+      "beat": "problem"
+    },
+    {
+      "word": "One",
+      "start": 7.028,
+      "end": 7.255,
+      "beat": "partial_payoff"
+    },
+    {
+      "word": "installer",
+      "start": 7.267,
+      "end": 7.794,
+      "beat": "partial_payoff"
+    },
+    {
+      "word": "gave",
+      "start": 7.806,
+      "end": 8.009,
+      "beat": "partial_payoff"
+    },
+    {
+      "word": "them",
+      "start": 8.022,
+      "end": 8.129,
+      "beat": "partial_payoff"
+    },
+    {
+      "word": "a",
+      "start": 8.141,
+      "end": 8.176,
+      "beat": "partial_payoff"
+    },
+    {
+      "word": "shared",
+      "start": 8.189,
+      "end": 8.548,
+      "beat": "partial_payoff"
+    },
+    {
+      "word": "brain",
+      "start": 8.56,
+      "end": 8.907,
+      "beat": "partial_payoff"
+    },
+    {
+      "word": "But",
+      "start": 9.255,
+      "end": 9.41,
+      "beat": "partial_payoff"
+    },
+    {
+      "word": "that",
+      "start": 9.422,
+      "end": 9.578,
+      "beat": "partial_payoff"
+    },
+    {
+      "word": "is",
+      "start": 9.59,
+      "end": 9.662,
+      "beat": "partial_payoff"
+    },
+    {
+      "word": "not",
+      "start": 9.674,
+      "end": 9.853,
+      "beat": "partial_payoff"
+    },
+    {
+      "word": "the",
+      "start": 9.865,
+      "end": 9.938,
+      "beat": "partial_payoff"
+    },
+    {
+      "word": "token",
+      "start": 9.949,
+      "end": 10.296,
+      "beat": "partial_payoff"
+    },
+    {
+      "word": "answer",
+      "start": 10.308,
+      "end": 10.715,
+      "beat": "partial_payoff"
+    },
+    {
+      "word": "What",
+      "start": 11.014,
+      "end": 11.199,
+      "beat": "reopen"
+    },
+    {
+      "word": "changed",
+      "start": 11.211,
+      "end": 11.618,
+      "beat": "reopen"
+    },
+    {
+      "word": "was",
+      "start": 11.63,
+      "end": 11.766,
+      "beat": "reopen"
+    },
+    {
+      "word": "not",
+      "start": 11.778,
+      "end": 11.988,
+      "beat": "reopen"
+    },
+    {
+      "word": "the",
+      "start": 11.999,
+      "end": 12.074,
+      "beat": "reopen"
+    },
+    {
+      "word": "task",
+      "start": 12.086,
+      "end": 12.542,
+      "beat": "reopen"
+    },
+    {
+      "word": "It",
+      "start": 12.9,
+      "end": 13.048,
+      "beat": "reopen"
+    },
+    {
+      "word": "was",
+      "start": 13.059,
+      "end": 13.183,
+      "beat": "reopen"
+    },
+    {
+      "word": "what",
+      "start": 13.195,
+      "end": 13.367,
+      "beat": "reopen"
+    },
+    {
+      "word": "reached",
+      "start": 13.38,
+      "end": 13.639,
+      "beat": "reopen"
+    },
+    {
+      "word": "the",
+      "start": 13.651,
+      "end": 13.712,
+      "beat": "reopen"
+    },
+    {
+      "word": "model",
+      "start": 13.725,
+      "end": 14.107,
+      "beat": "reopen"
+    },
+    {
+      "word": "In",
+      "start": 14.412,
+      "end": 14.601,
+      "beat": "proof"
+    },
+    {
+      "word": "one",
+      "start": 14.611,
+      "end": 14.789,
+      "beat": "proof"
+    },
+    {
+      "word": "Windows",
+      "start": 14.799,
+      "end": 15.092,
+      "beat": "proof"
+    },
+    {
+      "word": "smoke",
+      "start": 15.102,
+      "end": 15.353,
+      "beat": "proof"
+    },
+    {
+      "word": "test",
+      "start": 15.364,
+      "end": 15.688,
+      "beat": "proof"
+    },
+    {
+      "word": "the",
+      "start": 15.771,
+      "end": 15.855,
+      "beat": "proof"
+    },
+    {
+      "word": "same",
+      "start": 15.866,
+      "end": 16.116,
+      "beat": "proof"
+    },
+    {
+      "word": "request",
+      "start": 16.127,
+      "end": 16.503,
+      "beat": "proof"
+    },
+    {
+      "word": "went",
+      "start": 16.514,
+      "end": 16.66,
+      "beat": "proof"
+    },
+    {
+      "word": "from",
+      "start": 16.67,
+      "end": 16.817,
+      "beat": "proof"
+    },
+    {
+      "word": "thirty-one",
+      "start": 16.827,
+      "end": 17.266,
+      "beat": "proof"
+    },
+    {
+      "word": "thousand",
+      "start": 17.277,
+      "end": 17.695,
+      "beat": "proof"
+    },
+    {
+      "word": "two",
+      "start": 17.706,
+      "end": 17.852,
+      "beat": "proof"
+    },
+    {
+      "word": "hundred",
+      "start": 17.862,
+      "end": 18.27,
+      "beat": "proof"
+    },
+    {
+      "word": "two",
+      "start": 18.28,
+      "end": 18.489,
+      "beat": "proof"
+    },
+    {
+      "word": "to",
+      "start": 18.511,
+      "end": 18.584,
+      "beat": "proof"
+    },
+    {
+      "word": "twenty",
+      "start": 18.594,
+      "end": 18.887,
+      "beat": "proof"
+    },
+    {
+      "word": "thousand",
+      "start": 18.898,
+      "end": 19.357,
+      "beat": "proof"
+    },
+    {
+      "word": "two",
+      "start": 19.368,
+      "end": 19.514,
+      "beat": "proof"
+    },
+    {
+      "word": "hundred",
+      "start": 19.525,
+      "end": 19.891,
+      "beat": "proof"
+    },
+    {
+      "word": "ninety-five",
+      "start": 19.901,
+      "end": 20.487,
+      "beat": "proof"
+    },
+    {
+      "word": "Twelve",
+      "start": 20.791,
+      "end": 21.136,
+      "beat": "proof"
+    },
+    {
+      "word": "unrelated",
+      "start": 21.157,
+      "end": 21.564,
+      "beat": "proof"
+    },
+    {
+      "word": "plugins",
+      "start": 21.575,
+      "end": 21.909,
+      "beat": "proof"
+    },
+    {
+      "word": "were",
+      "start": 21.92,
+      "end": 22.014,
+      "beat": "proof"
+    },
+    {
+      "word": "disabled",
+      "start": 22.025,
+      "end": 22.495,
+      "beat": "proof"
+    },
+    {
+      "word": "Only",
+      "start": 22.703,
+      "end": 22.954,
+      "beat": "mechanism"
+    },
+    {
+      "word": "matched",
+      "start": 22.965,
+      "end": 23.268,
+      "beat": "mechanism"
+    },
+    {
+      "word": "skills",
+      "start": 23.279,
+      "end": 23.592,
+      "beat": "mechanism"
+    },
+    {
+      "word": "load",
+      "start": 23.602,
+      "end": 23.864,
+      "beat": "mechanism"
+    },
+    {
+      "word": "Compact",
+      "start": 24.168,
+      "end": 24.617,
+      "beat": "mechanism"
+    },
+    {
+      "word": "rules",
+      "start": 24.628,
+      "end": 24.858,
+      "beat": "mechanism"
+    },
+    {
+      "word": "point",
+      "start": 24.868,
+      "end": 25.14,
+      "beat": "mechanism"
+    },
+    {
+      "word": "deeper",
+      "start": 25.151,
+      "end": 25.475,
+      "beat": "mechanism"
+    },
+    {
+      "word": "Checkpoints",
+      "start": 25.778,
+      "end": 26.311,
+      "beat": "mechanism"
+    },
+    {
+      "word": "restore",
+      "start": 26.321,
+      "end": 26.625,
+      "beat": "mechanism"
+    },
+    {
+      "word": "once",
+      "start": 26.635,
+      "end": 26.949,
+      "beat": "mechanism"
+    },
+    {
+      "word": "It",
+      "start": 27.174,
+      "end": 27.31,
+      "beat": "doctor"
+    },
+    {
+      "word": "checks",
+      "start": 27.321,
+      "end": 27.54,
+      "beat": "doctor"
+    },
+    {
+      "word": "itself",
+      "start": 27.551,
+      "end": 27.948,
+      "beat": "doctor"
+    },
+    {
+      "word": "and",
+      "start": 27.969,
+      "end": 28.063,
+      "beat": "doctor"
+    },
+    {
+      "word": "restores",
+      "start": 28.073,
+      "end": 28.481,
+      "beat": "doctor"
+    },
+    {
+      "word": "your",
+      "start": 28.492,
+      "end": 28.575,
+      "beat": "doctor"
+    },
+    {
+      "word": "originals",
+      "start": 28.586,
+      "end": 29.098,
+      "beat": "doctor"
+    },
+    {
+      "word": "Agent",
+      "start": 29.316,
+      "end": 29.672,
+      "beat": "cta"
+    },
+    {
+      "word": "Stack",
+      "start": 29.682,
+      "end": 29.985,
+      "beat": "cta"
+    },
+    {
+      "word": "Your",
+      "start": 30.289,
+      "end": 30.447,
+      "beat": "cta"
+    },
+    {
+      "word": "workflow",
+      "start": 30.456,
+      "end": 30.791,
+      "beat": "cta"
+    },
+    {
+      "word": "follows",
+      "start": 30.802,
+      "end": 31.261,
+      "beat": "cta"
     }
   ]
 }

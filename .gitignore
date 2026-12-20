@@ -28,3 +28,18 @@ Thumbs.db
 private-skills/
 checkpoints/
 .agent-stack-local/
+
+# Local-only music & preview renders (never committed or released)
+*mr_popular*
+*KLICKAUD*
+demo/out/*mr_popular_preview*
+demo/out/*_raw.mp3
+demo/out/mr_popular_extract.wav
+demo/out/vo_raw.*
+demo/out/vo.wav
+demo/out/mix_pre*.wav
+demo/out/mix_final*.wav
+demo/out/agent_stack_video.mp4
+demo/out/layers/
+demo/out/sheet_frames/
+demo/out/stills/

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify caption alignment across word_timings.json, timeline.json, and SRT."""
+"""Verify caption alignment for the 948-frame Agent Stack reel v2."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
 TIMELINE = ROOT / "remotion" / "src" / "timeline.json"
 WORDS = OUT / "word_timings.json"
-SRT = OUT / "agent_stack_launch.srt"
+SRT = OUT / "agent_stack_reel_v2.srt"
 
 
 def parse_srt(path: pathlib.Path) -> list[tuple[float, float, str]]:
@@ -41,14 +41,9 @@ def main() -> int:
     caps = tl["captions"]
 
     checks: list[tuple[str, bool]] = []
-    checks.append(("caption count matches SRT", len(caps) == len(srt) and len(caps) > 0))
+    checks.append(("caption count matches SRT", len(caps) == len(srt) and len(caps) == 8))
 
-    # Word text match
-    cap_words = " ".join(c["text"] for c in caps).split()
-    src_words = [w["word"] for w in wd["words"]]
-    checks.append(("all spoken words represented", cap_words == src_words))
-
-    # Monotonic non-overlapping timestamps
+    # Monotonic non-overlapping captions
     mono_ok = True
     prev_end = -0.01
     for c in caps:
@@ -58,15 +53,17 @@ def main() -> int:
         prev_end = e
     checks.append(("monotonic non-overlapping captions", mono_ok))
 
-    # First word starts at frame 0 window
+    # Cue alignment within 250ms of beat start
+    beat_map = {b["beat"]: float(b["start"]) for b in wd["beats"]}
+    drift_ok = all(abs(float(c["start"]) - beat_map[c["beat"]]) <= 0.25 for c in caps)
+    checks.append(("phrase cues within 250ms of beat start", drift_ok))
+
+    # First phoneme starts near frame 0
     checks.append(("voice starts within 0.15s", float(caps[0]["start"]) <= 0.15))
 
-    # End hold >= 2.5s
-    hold = float(tl["total"]) - float(caps[-1]["end"])
-    checks.append((f"end hold {hold:.2f}s >= 2.5s", hold >= 2.5))
-
-    # Duration inside 25..35s
-    checks.append((f"total {tl['total']}s in 25..35s", 25.0 <= float(tl["total"]) <= 35.0))
+    # Duration is 948f / 31.600s
+    checks.append(("948-frame composition", int(tl.get("durationInFrames", 0)) == 948))
+    checks.append(("exact Mr Popular source window", abs(float(tl["source_window"]["length_s"]) - 31.579) < 0.005))
 
     for name, ok in checks:
         print(f"{'PASS' if ok else 'FAIL'} {name}")
