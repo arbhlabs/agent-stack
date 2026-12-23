@@ -17,5 +17,11 @@ Every change writes a backup and SHA-256 manifest to `~/.agent-stack/manifests/`
 .\install.ps1 -Rollback "$HOME\.agent-stack\manifests\<timestamp>.json"
 ```
 
+## Freebuff does not read my project `AGENTS.md`
+Freebuff Desktop turns project instructions off by default. Enable project instructions in Desktop settings, then confirm the file is at the project root and shorter than 64,000 characters. Desktop reads project root `AGENTS.md`; the CLI/SDK also reads home `~/.AGENTS.md`.
+
+## Freebuff compaction or checkpoint issues
+Freebuff has no custom auto-compaction threshold key; it compacts near 80% of the selected model context window. Use `/compact` for a manual pass and `python scripts/checkpoint.py save` / `restore` for portable handoff. Freebuff SDK hooks are unsupported, so Agent Stack installs no hooks there.
+
 ## `doctor` reports WARN
 Run `python scripts/doctor.py --json` to inspect each client path and see which file or key is missing.

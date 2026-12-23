@@ -59,6 +59,24 @@ def inspect_profile(home: pathlib.Path) -> dict[str, Any]:
     a_msg = "ok" if a_ok else "; ".join(m for ok, m in ((g_ok, g_msg), (s_ok, s_msg)) if not ok)
     checks.append({"client": "antigravity", "ok": a_ok, "detail": a_msg, "path": str(home / ".gemini" / "GEMINI.md")})
 
+    f_ok, f_msg = _check_marker(home / ".AGENTS.md")
+    fb_skills = home / ".agents" / "skills"
+    fb_skill_count = len(list(fb_skills.glob("*/SKILL.md"))) if fb_skills.exists() else 0
+    if fb_skill_count <= 0:
+        f_ok = False
+        f_msg = f"{f_msg}; no SKILL.md under ~/.agents/skills" if f_msg != "ok" else "no SKILL.md under ~/.agents/skills"
+    elif f_ok:
+        f_msg = f"ok ({fb_skill_count} lazy skills in ~/.agents/skills)"
+    selected_clients = set(installed_meta.get("clients") or [])
+    freebuff_present = (
+        (bool(selected_clients) and "freebuff" in selected_clients)
+        or (home / ".AGENTS.md").exists()
+        or (home / ".freebuff").exists()
+        or (home / ".config" / "freebuff-desktop").exists()
+    )
+    if freebuff_present:
+        checks.append({"client": "freebuff", "ok": f_ok, "detail": f_msg, "path": str(home / ".AGENTS.md")})
+
     brain_path_str = installed_meta.get("brain_path")
     brain_ok = True
     brain_detail = "none"
@@ -67,7 +85,7 @@ def inspect_profile(home: pathlib.Path) -> dict[str, Any]:
         brain_ok = (bp / "BRAIN_CONTEXT.md").exists()
         brain_detail = "ok" if brain_ok else f"missing {bp / 'BRAIN_CONTEXT.md'}"
 
-    selected = set(installed_meta.get("clients") or [])
+    selected = selected_clients
     if selected:
         overall_ok = all(c["ok"] for c in checks if c["client"] in selected) and brain_ok
     else:

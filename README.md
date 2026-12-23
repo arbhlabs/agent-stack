@@ -1,6 +1,6 @@
 # Agent Stack
 
-One installer for shared AI-agent skills, memory, checkpoints, and guardrails across **Claude Code**, **Codex**, **GitHub Copilot**, and **Antigravity**.
+One installer for shared AI-agent skills, memory, checkpoints, and guardrails across **Claude Code**, **Codex**, **Freebuff Desktop/CLI**, **GitHub Copilot**, and **Antigravity**.
 
 ![Agent Stack launch reel poster](docs/assets/poster.png)
 
@@ -50,7 +50,7 @@ No administrator/root privileges are required. Use `--brain markdown` (default) 
 ## What Gets Installed
 
 - **Compact global rules (`core/rules/`)** merged safely between `<!-- AGENT-STACK:START -->` and `<!-- AGENT-STACK:END -->` markers so unrelated settings stay intact.
-- **12 portable skills (`core/skills/`)** loaded lazily by description: `scope-and-brief`, `concise-plan`, `model-usage-truth`, `verify-before-done`, `systematic-debug`, `code-review-guard`, `motion-design`, `short-video-captions`, `design-direction`, `visual-qa-check`, `clean-copy`, and `safe-sourcing`.
+- **13 portable skills (`core/skills/`)** loaded lazily by description: `scope-and-brief`, `concise-plan`, `model-usage-truth`, `verify-before-done`, `systematic-debug`, `code-review-guard`, `motion-design`, `short-video-captions`, `design-direction`, `visual-qa-check`, `clean-copy`, `safe-sourcing`, and `checkpoint-resume`.
 - **Portable Brain vault (`core/brain/`)** with `BRAIN_CONTEXT.md`, `START_HERE.md`, `Daily/`, `Decisions/`, `Projects/`, `Rules/`, `Playbooks/`, and `Jobs/`. Works in **Obsidian** or plain Markdown.
 - **Restore-once checkpoints (`core/checkpoint_engine.py`)** with file locking, atomic writes, and secret redaction.
 - **Optional private skills (`--private-skills <path>`)**: point the installer at your own external folder. Agent Stack ships **zero** private skills or personal scorecards.
@@ -62,6 +62,7 @@ No administrator/root privileges are required. Use `--brain markdown` (default) 
 |---|---|---|---|---|
 | **Claude Code** | `.claude/CLAUDE.md` | `.claude/skills/` | Optional hook entry in `.claude/settings.json` | Tested on synthetic profiles |
 | **Codex** | `.codex/AGENTS.md` | `.agents/skills/` | N/A | Tested on synthetic profiles |
+| **Freebuff (Desktop + CLI)** | `~/.AGENTS.md` (project `AGENTS.md` template in adapter) | `.agents/skills/` (shared) | Not supported by Freebuff SDK; portable `scripts/checkpoint.py` instead | Tested on synthetic profiles and Freebuff CLI `0.2.26` discovery docs |
 | **GitHub Copilot** | Plugin manifest | Via plugin dir | `copilot_hook.py` | Tested on synthetic profiles |
 | **Antigravity** | `.gemini/GEMINI.md` | `.gemini/config/skills.json` | `.gemini/config/hooks.json` + `agy_hook.py` | Tested on synthetic profiles & native hook contract |
 
@@ -84,8 +85,9 @@ See [docs/compatibility.md](docs/compatibility.md) for full details.
 - [Compatibility](docs/compatibility.md)
 - [Evidence & Limitations](docs/evidence.md)
 - [Troubleshooting](docs/troubleshooting.md)
+- [Freebuff Setup](docs/freebuff.md)
 - [Privacy](docs/privacy.md)
 
 ## Disclaimer
 
-Agent Stack is an independent open-source project under the [MIT License](LICENSE). It is **not affiliated with, endorsed by, or sponsored by** Anthropic, OpenAI, GitHub, Google, or Obsidian.
+Agent Stack is an independent open-source project under the [MIT License](LICENSE). It is **not affiliated with, endorsed by, or sponsored by** Anthropic, OpenAI, Freebuff, GitHub, Google, or Obsidian.

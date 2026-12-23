@@ -138,6 +138,106 @@ def _now_iso(event: dict[str, Any]) -> str:
     return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
+def _clean_list(items: list[str] | None, limit: int = 20) -> list[str]:
+    cleaned: list[str] = []
+    for item in items or []:
+        text = redact_secrets(str(item).strip())
+        if text:
+            cleaned.append(text[:400])
+    return cleaned[:limit]
+
+
+def save_checkpoint(
+    vault: pathlib.Path,
+    *,
+    client: str,
+    session_id: str,
+    cwd: str,
+    goal: str = "",
+    decisions: list[str] | None = None,
+    files: list[str] | None = None,
+    tests: list[str] | None = None,
+    next_steps: list[str] | None = None,
+    model: str = "",
+    timestamp: str | None = None,
+) -> dict[str, Any]:
+    """Write a concise structured checkpoint (goal, decisions, files, tests, next steps)."""
+    ts = timestamp or dt.datetime.now(dt.timezone.utc).isoformat()
+    paths = checkpoint_paths(vault, session_id, cwd, client)
+    goal_clean = redact_secrets(str(goal).strip())[:600]
+    model_clean = str(model).strip()[:120]
+    sections = [
+        ("Goal", [goal_clean] if goal_clean else []),
+        ("Decisions", _clean_list(decisions)),
+        ("Changed files", _clean_list(files, 50)),
+        ("Test results", _clean_list(tests, 30)),
+        ("Next steps", _clean_list(next_steps)),
+    ]
+    with file_lock(paths.lock):
+        state = read_state(paths.state)
+        generation = int(state.get("generation") or 0) + 1
+        state.update(
+            {
+                "session_id": session_id,
+                "client": client,
+                "cwd": cwd,
+                "model": model_clean,
+                "generation": generation,
+                "restored_generation": int(state.get("restored_generation") or 0),
+                "updated_at": ts,
+                "goal": goal_clean,
+                "decisions": sections[1][1],
+                "files": sections[2][1],
+                "tests": sections[3][1],
+                "next_steps": sections[4][1],
+            }
+        )
+        note_lines = [
+            f"# {client.capitalize()} checkpoint",
+            f"- Updated: {ts}",
+            f"- Session: `{session_id}`",
+            f"- Generation: {generation}",
+        ]
+        if model_clean:
+            note_lines.append(f"- Model: `{model_clean}`")
+        for title, items in sections:
+            if not items:
+                continue
+            note_lines.extend(["", f"## {title}"])
+            if title == "Goal":
+                note_lines.append(items[0])
+            else:
+                note_lines.extend(f"- {item}" for item in items)
+        atomic_write(paths.note, "\n".join(note_lines) + "\n")
+        atomic_write(paths.state, json.dumps(state, ensure_ascii=False, indent=2) + "\n")
+    return {"saved": True, "generation": generation, "client": client, "note": str(paths.note)}
+
+
+def restore_checkpoint(
+    vault: pathlib.Path,
+    *,
+    client: str,
+    session_id: str,
+    cwd: str,
+    timestamp: str | None = None,
+) -> dict[str, Any]:
+    """Return the saved checkpoint once for a matching session and working directory."""
+    ts = timestamp or dt.datetime.now(dt.timezone.utc).isoformat()
+    paths = checkpoint_paths(vault, session_id, cwd, client)
+    with file_lock(paths.lock):
+        state = read_state(paths.state)
+        generation = int(state.get("generation") or 0)
+        restored_generation = int(state.get("restored_generation") or 0)
+        if generation <= restored_generation or not paths.note.exists():
+            return {"restored": False, "generation": generation, "client": client, "content": ""}
+        content = redact_secrets(paths.note.read_text(encoding="utf-8", errors="replace").strip())
+        state["restored_generation"] = generation
+        state["restored_at"] = ts
+        state["restored_evidence"] = f"{client}_manual_restore"
+        atomic_write(paths.state, json.dumps(state, ensure_ascii=False, indent=2) + "\n")
+    return {"restored": True, "generation": generation, "client": client, "content": content}
+
+
 def handle_event(
     event: dict[str, Any],
     *,

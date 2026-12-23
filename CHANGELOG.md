@@ -2,6 +2,14 @@
 
 All notable changes to Agent Stack will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Freebuff Desktop and CLI adapter: global marked rules block in `~/.AGENTS.md`, lazy Markdown skills in shared `~/.agents/skills/`, detection, `doctor` check, uninstall/rollback support, and project `AGENTS.md` template.
+- Portable checkpoint save and restore-once CLI (`scripts/checkpoint.py`) and `checkpoint-resume` skill for clients without hooks, including Freebuff.
+- Freebuff guide (`docs/freebuff.md`) covering setup, skill discovery, model selection, privacy, handoff, and the compaction limitation.
+- Tests for Freebuff fresh install, existing install, repeat install, dry-run, rollback, uninstall, skill discovery, shared Codex skills, and checkpoint restore-once.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added

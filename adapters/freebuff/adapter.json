@@ -1,0 +1,34 @@
+{
+  "client": "freebuff",
+  "display_name": "Freebuff (Desktop + CLI)",
+  "config_files": {
+    "rules": ".AGENTS.md",
+    "project_rules": "AGENTS.md",
+    "skills_dir": ".agents/skills",
+    "cli_config_dir": ".config/manicode",
+    "desktop_state": ".config/freebuff-desktop/state.json"
+  },
+  "discovery": {
+    "rules": [
+      "Project root AGENTS.md (Desktop; enable project instructions in Settings first)",
+      "Project root CLAUDE.md fallback when AGENTS.md is empty",
+      "Home ~/.AGENTS.md, falling back to ~/.CLAUDE.md (CLI/SDK)"
+    ],
+    "skills": [
+      "Project .agents/skills/<name>/SKILL.md",
+      "Project .claude/skills/<name>/SKILL.md",
+      "Home ~/.agents/skills/<name>/SKILL.md (CLI)",
+      "Home ~/.claude/skills/<name>/SKILL.md (CLI)"
+    ]
+  },
+  "compaction": {
+    "configurable_threshold": false,
+    "manual_command": "/compact",
+    "automatic_behavior": "Freebuff compacts automatically near 80% of the selected model context window. There is no documented user configuration key for a custom token threshold.",
+    "portable_fallback": "Save a structured checkpoint with scripts/checkpoint.py save and restore it once on continuation with scripts/checkpoint.py restore."
+  },
+  "hooks": {
+    "supported": false,
+    "reason": "Freebuff SDK hooks are a no-op; Desktop hooks are user-approved app settings, not installed by Agent Stack."
+  }
+}

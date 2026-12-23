@@ -2,7 +2,7 @@
   "name": "agent-stack",
   "version": "0.1.0",
   "private": true,
-  "description": "One installer for shared AI-agent skills, memory, checkpoints, and guardrails across Claude, Codex, Copilot, and Antigravity.",
+  "description": "One installer for shared AI-agent skills, memory, checkpoints, and guardrails across Claude, Codex, Freebuff, Copilot, and Antigravity.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -17,6 +17,7 @@
     "ai-agents",
     "claude-code",
     "codex",
+    "freebuff",
     "github-copilot",
     "antigravity",
     "obsidian",

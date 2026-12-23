@@ -21,8 +21,8 @@ jobs:
       - name: Smoke synthetic install cycle
         run: |
           $tmp = Join-Path $env:RUNNER_TEMP "agent-stack-smoke"
-          python scripts/install_core.py --dry-run --profile-root $tmp --clients claude,codex,copilot,antigravity --brain markdown
-          python scripts/install_core.py --profile-root $tmp --clients claude,codex,copilot,antigravity --brain markdown
+          python scripts/install_core.py --dry-run --profile-root $tmp --clients claude,codex,freebuff,copilot,antigravity --brain markdown
+          python scripts/install_core.py --profile-root $tmp --clients claude,codex,freebuff,copilot,antigravity --brain markdown
           python scripts/doctor.py --profile-root $tmp --json
-          python scripts/install_core.py --profile-root $tmp --clients claude,codex,copilot,antigravity --brain markdown
+          python scripts/install_core.py --profile-root $tmp --clients claude,codex,freebuff,copilot,antigravity --brain markdown
           python scripts/install_core.py --profile-root $tmp --uninstall

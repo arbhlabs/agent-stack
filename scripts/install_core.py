@@ -25,7 +25,7 @@ from core import checkpoint_engine  # noqa: E402
 
 MARKER_START = "<!-- AGENT-STACK:START -->"
 MARKER_END = "<!-- AGENT-STACK:END -->"
-SUPPORTED_CLIENTS = ("claude", "codex", "copilot", "antigravity")
+SUPPORTED_CLIENTS = ("claude", "codex", "copilot", "antigravity", "freebuff")
 BRAIN_DIRS = ("Daily", "Decisions", "Projects", "Rules", "Playbooks", "Jobs")
 
 
@@ -62,6 +62,13 @@ def detect_clients(home: pathlib.Path) -> list[str]:
         found.append("copilot")
     if (home / ".gemini").exists() or shutil.which("agy"):
         found.append("antigravity")
+    if (
+        (home / ".freebuff").exists()
+        or (home / ".config" / "freebuff-desktop").exists()
+        or (home / ".config" / "manicode").exists()
+        or shutil.which("freebuff")
+    ):
+        found.append("freebuff")
     return found
 
 
@@ -232,8 +239,17 @@ def _setup_brain(tx: Transaction, home: pathlib.Path, mode: str) -> pathlib.Path
     return brain_path
 
 
-def _install_rules(tx: Transaction, target: pathlib.Path, owner: str) -> bool:
+def _install_rules(tx: Transaction, target: pathlib.Path, owner: str, addendum: str | None = None) -> bool:
     rule_text = (REPO_ROOT / "core" / "rules" / "GLOBAL_RULES.md").read_text(encoding="utf-8")
+    if addendum:
+        addendum_path = REPO_ROOT / "core" / "rules" / addendum
+        if addendum_path.exists():
+            extra = addendum_path.read_text(encoding="utf-8").strip()
+            if extra.startswith(MARKER_START):
+                extra = extra[len(MARKER_START):].strip()
+            if extra.endswith(MARKER_END):
+                extra = extra[: -len(MARKER_END)].strip()
+            rule_text = rule_text.replace(MARKER_END, f"\n{extra}\n{MARKER_END}")
     existing = target.read_text(encoding="utf-8") if target.exists() else ""
     merged = merge_markdown_block(existing, rule_text)
     return tx.write_text(target, merged, owner)
@@ -270,6 +286,16 @@ def install_client(
         changed |= _install_rules(tx, home / ".codex" / "AGENTS.md", "codex:rules")
         changed |= _install_skills(tx, home / ".agents" / "skills", private_skills, "codex:skill") > 0
         return {"client": client, "changed": changed, "status": "ok"}
+
+    if client == "freebuff":
+        changed |= _install_rules(tx, home / ".AGENTS.md", "freebuff:rules", addendum="FREEBUFF_ADDENDUM.md")
+        changed |= _install_skills(tx, home / ".agents" / "skills", private_skills, "freebuff:skill") > 0
+        return {
+            "client": client,
+            "changed": changed,
+            "status": "ok",
+            "notes": "Rules at ~/.AGENTS.md, lazy skills at ~/.agents/skills. Freebuff SDK hooks are not supported; use scripts/checkpoint.py for portable checkpoint/resume.",
+        }
 
     if client == "copilot":
         plugin_dir = home / ".copilot" / "plugins" / "agent-stack"

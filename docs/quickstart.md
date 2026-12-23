@@ -2,7 +2,7 @@
 
 ## Prerequisites
 - Python 3.10 or newer
-- At least one supported client (Claude Code, Codex, GitHub Copilot, or Antigravity)
+- At least one supported client (Claude Code, Codex, Freebuff Desktop/CLI, GitHub Copilot, or Antigravity)
 - Obsidian is **optional**; plain Markdown mode works everywhere.
 
 ## 1. Download & Extract
@@ -18,7 +18,7 @@ Preview every planned change before touching your profile:
 To test in a completely isolated directory first:
 
 ```powershell
-.\install.ps1 -ProfileRoot .\tmp-profile -Clients claude,codex,copilot,antigravity -Brain obsidian
+.\install.ps1 -ProfileRoot .\tmp-profile -Clients claude,codex,freebuff,copilot,antigravity -Brain obsidian
 python .\scripts\doctor.py --profile-root .\tmp-profile --json
 .\install.ps1 -ProfileRoot .\tmp-profile -Uninstall
 ```
@@ -33,7 +33,10 @@ python .\scripts\doctor.py --profile-root .\tmp-profile --json
 - `--dry-run` / `-DryRun`: preview only.
 - `--home` / `--profile-root`: target directory (defaults to user home).
 - `--brain obsidian|markdown|none`: Brain vault mode (default `markdown`).
-- `--clients auto|claude,codex,copilot,antigravity`: client selection.
+- `--clients auto|claude,codex,freebuff,copilot,antigravity`: client selection.
+
+## Freebuff Desktop / CLI
+See [freebuff.md](freebuff.md) for `~/.AGENTS.md` rules, `.agents/skills` discovery, the Desktop project-instructions toggle, model selection, and checkpoint/resume where hooks are unsupported.
 - `--private-skills <path>`: optional external user-owned skill directory.
 - `--no-hooks`: install rules and skills without lifecycle hooks.
 - `--uninstall`: restore originals and remove Agent Stack-owned files (keeps your Brain).

@@ -1,14 +1,14 @@
 [project]
 name = "agent-stack"
 version = "0.1.0"
-description = "One installer for shared AI-agent skills, memory, checkpoints, and guardrails across Claude, Codex, Copilot, and Antigravity."
+description = "One installer for shared AI-agent skills, memory, checkpoints, and guardrails across Claude, Codex, Freebuff, Copilot, and Antigravity."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
 authors = [
   { name = "ARBH Labs" }
 ]
-keywords = ["ai-agents", "claude-code", "codex", "github-copilot", "antigravity", "obsidian", "developer-tools"]
+keywords = ["ai-agents", "claude-code", "codex", "freebuff", "github-copilot", "antigravity", "obsidian", "developer-tools"]
 
 [project.urls]
 Homepage = "https://github.com/arbhlabs/agent-stack"
