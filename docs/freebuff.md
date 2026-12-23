@@ -53,7 +53,7 @@ Agent Stack installs 13 portable skills into `~/.agents/skills/`. Load only the 
 
 **Codex and Claude Code:** Agent Stack does not change your existing auto-compaction settings. A 180K limit such as Codex `model_auto_compact_token_limit = 180000` or Claude Code `autoCompactWindow` stays exactly as you set it. The installer only adds its own marked rules block, skills, and its own hook key.
 
-**Freebuff:** there is **no documented user configuration key** for a custom auto-compaction token threshold. Freebuff compacts automatically near 80% of the selected model's context window, and `/compact` shortens a chat manually. Agent Stack therefore does **not** write any invented key into Freebuff config. Instead it gives you portable checkpoints:
+**Freebuff:** there is **no documented user configuration key** for a custom auto-compaction token threshold. Checked against Freebuff Desktop `0.0.212` and CLI `0.2.26`: no user setting controls a 180K auto-compact threshold, and Agent Stack does not write an invented key. Freebuff compacts automatically near 80% of the selected model's context window, and `/compact` shortens a chat manually. Instead it gives you portable checkpoints:
 
 ```bash
 # Save before /compact, handoff, or end of session
@@ -69,6 +69,8 @@ python scripts/checkpoint.py save --brain ~/AgentStackBrain \
 python scripts/checkpoint.py restore --brain ~/AgentStackBrain \
   --session my-task --cwd "$PWD"
 ```
+
+To write checkpoints into an existing Obsidian vault, pass its folder as `--brain` (for example `--brain "~/Path/To/YourVault"`). Notes and state go under `Checkpoints/<client>/` in that vault.
 
 The checkpoint contains the goal, decisions, changed files, test results, and next steps. Secrets are redacted before writing. A restore is returned only once per session and working directory; a second restore returns nothing. The same helper works for handoff to Codex, Claude Code, or Copilot.
 
