@@ -76,7 +76,7 @@ function Ensure-Python {
     if (-not $winget) {
         throw "Python 3.10+ is required. Install it from https://www.python.org/downloads/ and run the command again."
     }
-    & winget install -e --id Python.Python.3.12 --scope user --accept-package-agreements --accept-source-agreements --silent
+    & winget install -e --id Python.Python.3.12 --accept-package-agreements --accept-source-agreements --silent
     Refresh-Path
     $python = Find-PythonExe
     if (-not $python) {

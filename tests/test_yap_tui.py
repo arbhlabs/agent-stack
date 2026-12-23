@@ -37,30 +37,73 @@ class TestYapTui(unittest.TestCase):
             self.assertIsNone(yap_tui.handle_agents_key(state, "enter"))
             self.assertIn("Pick at least one", state["message"])
 
-    def test_option_keys_cycle_and_start_install(self) -> None:
+    def test_option_and_about_keys(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             state = yap_tui.new_state(pathlib.Path(tmp), dry_run=True)
             state["screen"] = "options"
+            state["option_cursor"] = 0
             state["brain_mode"] = "markdown"
             self.assertIsNone(yap_tui.handle_options_key(state, "left"))
             self.assertEqual(state["brain_mode"], "obsidian")
             self.assertIsNone(yap_tui.handle_options_key(state, "right"))
             self.assertEqual(state["brain_mode"], "markdown")
-            voice = state["voice"]
+
             yap_tui.handle_options_key(state, "down")
+            self.assertEqual(state["option_cursor"], 1)
+            password = state["password_helper"]
+            yap_tui.handle_options_key(state, "space")
+            self.assertEqual(state["password_helper"], not password)
+
+            yap_tui.handle_options_key(state, "down")
+            self.assertEqual(state["option_cursor"], 2)
+            voice = state["voice"]
             yap_tui.handle_options_key(state, "space")
             self.assertEqual(state["voice"], not voice)
-            self.assertEqual(yap_tui.handle_options_key(state, "enter"), "install")
+
+            self.assertEqual(yap_tui.handle_options_key(state, "enter"), "next")
+            self.assertEqual(state["screen"], "about")
+            self.assertEqual(state["about_cursor"], 0)
+            # Enter moves through the three fields, then starts the install.
+            self.assertIsNone(yap_tui.handle_about_key(state, "enter"))
+            self.assertEqual(state["about_cursor"], 1)
+            self.assertIsNone(yap_tui.handle_about_key(state, "enter"))
+            self.assertEqual(state["about_cursor"], 2)
+            self.assertEqual(yap_tui.handle_about_key(state, "enter"), "install")
             self.assertEqual(state["screen"], "installing")
+
+            state["screen"] = "about"
+            self.assertEqual(yap_tui.handle_about_key(state, "escape"), "back")
+            self.assertEqual(state["screen"], "options")
             self.assertEqual(yap_tui.handle_options_key(state, "escape"), "back")
             self.assertEqual(state["screen"], "agents")
+
+    def test_about_text_input(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            state = yap_tui.new_state(pathlib.Path(tmp), dry_run=True)
+            state["screen"] = "about"
+            for ch in "Mike":
+                yap_tui.handle_about_key(state, ch)
+            self.assertEqual(state["profile"]["name"], "Mike")
+            yap_tui.handle_about_key(state, "backspace")
+            self.assertEqual(state["profile"]["name"], "Mik")
+            yap_tui.handle_about_key(state, "tab")
+            self.assertEqual(state["about_cursor"], 1)
+            for ch in "Mechanical Engineer":
+                yap_tui.handle_about_key(state, ch)
+            self.assertEqual(state["profile"]["work"], "Mechanical Engineer")
+            yap_tui.handle_about_key(state, "up")
+            self.assertEqual(state["about_cursor"], 0)
+            text = "\n".join(ANSI.sub("", line) for line in yap_tui.render_frame(state, 100, 32))
+            self.assertIn("So your agent knows you", text)
+            self.assertIn("Mechanical Engineer", text)
+            self.assertNotIn("[/]", text)
 
     def test_frames_render_without_raw_markup(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             state = yap_tui.new_state(pathlib.Path(tmp), dry_run=True)
             state["selected"] = {"codex", "claude"}
             state["done_choices"] = [("quit", "Quit")]
-            for screen in ("agents", "options", "installing", "done"):
+            for screen in ("agents", "options", "about", "installing", "done"):
                 state["screen"] = screen
                 if screen == "installing":
                     state["steps"] = [("Codex", "ok"), ("Claude Code", "running")]
@@ -120,7 +163,7 @@ class TestYapTui(unittest.TestCase):
             )
             self.assertEqual(proc.returncode, 0, proc.stderr)
             plan = json.loads(proc.stdout)
-            self.assertEqual(plan["version"], "1.0.0")
+            self.assertEqual(plan["version"], "1.1.0")
             self.assertEqual(plan["clients"], ["codex", "claude"])
             self.assertTrue(plan["brain_dir"].endswith("YapBrain"))
             self.assertEqual([s["client"] for s in plan["steps"] if s["kind"] == "app"], ["codex", "claude"])
@@ -129,7 +172,7 @@ class TestYapTui(unittest.TestCase):
             [sys.executable, str(ROOT / "scripts" / "yap.py"), "version"], capture_output=True, text=True
         )
         self.assertEqual(version.returncode, 0)
-        self.assertIn("1.0.0", version.stdout)
+        self.assertIn("1.1.0", version.stdout)
 
     def test_setup_plan_and_dry_run_install(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

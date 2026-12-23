@@ -23,7 +23,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from core import checkpoint_engine  # noqa: E402
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 MARKER_START = "<!-- YAP:START -->"
 MARKER_END = "<!-- YAP:END -->"
 # Markers written by the earlier "Agent Stack" name. Install cleans them up so
@@ -251,6 +251,8 @@ def _setup_brain(tx: Transaction, home: pathlib.Path, mode: str) -> pathlib.Path
         (template_dir / "START_HERE.md", brain_path / "START_HERE.md"),
         (template_dir / "DECISIONS.md", brain_path / "Decisions" / "DECISIONS.md"),
         (template_dir / "Playbooks" / "when-stuck.md", brain_path / "Playbooks" / "when-stuck.md"),
+        (template_dir / "Playbooks" / "Passwords.md", brain_path / "Playbooks" / "Passwords.md"),
+        (template_dir / "Rules" / "About me.md", brain_path / "Rules" / "About me.md"),
     ]
     for src, dest in mappings:
         if src.exists() and not dest.exists():
@@ -258,8 +260,24 @@ def _setup_brain(tx: Transaction, home: pathlib.Path, mode: str) -> pathlib.Path
     return brain_path
 
 
-def _install_rules(tx: Transaction, target: pathlib.Path, owner: str, addendum: str | None = None) -> bool:
+def _install_rules(
+    tx: Transaction,
+    target: pathlib.Path,
+    owner: str,
+    addendum: str | None = None,
+    brain_path: pathlib.Path | None = None,
+) -> bool:
     rule_text = (REPO_ROOT / "core" / "rules" / "GLOBAL_RULES.md").read_text(encoding="utf-8")
+    if brain_path:
+        brain_line = (
+            f"- **Brain folder:** `{brain_path}`. Read `BRAIN_CONTEXT.md` there at the start of every chat, "
+            "and `Rules/About me.md` to know the user."
+        )
+        rule_text = rule_text.replace("- **Brain folder:** {{BRAIN_PATH}}", brain_line)
+    else:
+        rule_text = "\n".join(
+            line for line in rule_text.splitlines() if "{{BRAIN_PATH}}" not in line
+        )
     if addendum:
         addendum_path = REPO_ROOT / "core" / "rules" / addendum
         if addendum_path.exists():
@@ -281,10 +299,11 @@ def install_client(
     *,
     hooks: bool,
     private_skills: pathlib.Path | None,
+    brain_path: pathlib.Path | None = None,
 ) -> dict[str, Any]:
     changed = False
     if client == "claude":
-        changed |= _install_rules(tx, home / ".claude" / "CLAUDE.md", "claude:rules")
+        changed |= _install_rules(tx, home / ".claude" / "CLAUDE.md", "claude:rules", brain_path=brain_path)
         changed |= _install_skills(tx, home / ".claude" / "skills", private_skills, "claude:skill") > 0
         if hooks:
             settings_path = home / ".claude" / "settings.json"
@@ -302,12 +321,14 @@ def install_client(
         return {"client": client, "changed": changed, "status": "ok"}
 
     if client == "codex":
-        changed |= _install_rules(tx, home / ".codex" / "AGENTS.md", "codex:rules")
+        changed |= _install_rules(tx, home / ".codex" / "AGENTS.md", "codex:rules", brain_path=brain_path)
         changed |= _install_skills(tx, home / ".agents" / "skills", private_skills, "codex:skill") > 0
         return {"client": client, "changed": changed, "status": "ok"}
 
     if client == "freebuff":
-        changed |= _install_rules(tx, home / ".AGENTS.md", "freebuff:rules", addendum="FREEBUFF_ADDENDUM.md")
+        changed |= _install_rules(
+            tx, home / ".AGENTS.md", "freebuff:rules", addendum="FREEBUFF_ADDENDUM.md", brain_path=brain_path
+        )
         changed |= _install_skills(tx, home / ".agents" / "skills", private_skills, "freebuff:skill") > 0
         return {
             "client": client,
@@ -328,7 +349,7 @@ def install_client(
         return {"client": client, "changed": changed, "status": "ok"}
 
     if client == "antigravity":
-        changed |= _install_rules(tx, home / ".gemini" / "GEMINI.md", "antigravity:rules")
+        changed |= _install_rules(tx, home / ".gemini" / "GEMINI.md", "antigravity:rules", brain_path=brain_path)
         skills_path = home / ".gemini" / "config" / "skills.json"
         skills_data = load_json_safe(skills_path)
         paths_list = list(skills_data.get("skillPaths") or [])
@@ -495,6 +516,7 @@ def run_install(args: argparse.Namespace) -> dict[str, Any]:
                     home,
                     hooks=not args.no_hooks,
                     private_skills=private_skills,
+                    brain_path=brain_path,
                 )
             )
         except Exception as exc:

@@ -2,7 +2,8 @@
 """Single entry point for the Yap command.
 
     yap            open the setup menu
-    yap talk       open your agent and talk to it (Win+H)
+    yap talk       open your agent and talk to it (Win+H); signs in first if needed
+    yap signin     sign in to Codex or Claude Code in your browser
     yap doctor     check the installation
     yap install    pass flags to the underlying installer
     yap uninstall  remove Yap-owned entries, keep the Brain
@@ -43,7 +44,29 @@ def _cmd_talk(argv: list[str]) -> int:
         spec = yap_setup.AGENT_APPS[client]
         print(f"Would start {spec['label']} with command: {spec['command']}")
         return 0
-    return yap_setup.launch_agent(client, cwd=args.cwd)
+    return yap_setup.sign_in_and_launch(client, cwd=args.cwd)
+
+
+def _cmd_signin(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(prog="yap signin", description="Sign in to an agent in your browser.")
+    parser.add_argument("client", nargs="?", choices=sorted(yap_setup.SIGN_IN), help="Agent to sign in to.")
+    parser.add_argument("--dry-run", action="store_true", help="Print the command without running it.")
+    args = parser.parse_args(argv)
+    client = args.client
+    if not client:
+        installed = [
+            c
+            for c in yap_setup.SIGN_IN
+            if yap_setup.which(str(yap_setup.AGENT_APPS[c]["command"]))
+        ]
+        if not installed:
+            print("No agent app is installed yet. Run `yap` first.")
+            return 1
+        client = installed[0]
+    if args.dry_run:
+        print("Would run: " + " ".join(yap_setup.SIGN_IN[client]["args"]))
+        return 0
+    return yap_setup.sign_in(client)
 
 
 def _cmd_plan(argv: list[str]) -> int:
@@ -84,6 +107,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_menu(rest)
     if command == "talk":
         return _cmd_talk(rest)
+    if command == "signin":
+        return _cmd_signin(rest)
     if command == "plan":
         return _cmd_plan(rest)
     if command in ("install", "uninstall", "rollback"):

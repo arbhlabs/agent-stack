@@ -10,7 +10,8 @@
 [![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%7C%2011-1e293b)](#quick-start-windows)
 
 Yap sets up an AI agent on your Windows PC — **Codex**, **Claude Code**, or both — in one command.
-Then you press **Win+H** and talk to it. No coding, no config files, no setup skills needed.
+It asks your name and your work once, so the agent **remembers you**. It sets up your Brain folder (Obsidian if you use it), helps you sign in, and then you press **Win+H** and talk.
+No coding, no config files, no setup skills needed.
 
 ---
 
@@ -26,14 +27,39 @@ irm https://raw.githubusercontent.com/arbhlabs/yap/main/bootstrap.ps1 | iex
 3. Windows asks **"Do you want to allow this app to make changes?"** Click **Yes**.
    Yap needs Administrator rights once to install tools. It makes no other system changes.
 4. A dark menu opens. Keep **Codex** and **Claude Code** ticked (or pick just one) and press **Enter**.
-5. Press **Enter** again to install. Wait a few minutes the first time.
-6. On the last screen, pick **Start Codex now** or **Start Claude Code now** and press **Enter**.
-7. The first time, the agent asks you to **sign in**. A browser window opens. Follow the steps there.
-8. Inside the agent, press **Win+H**, say what you want, and press **Enter** to send.
+5. On the next screen, keep **Brain: Obsidian vault** (Yap installs Obsidian if you do not have it), password help and voice tips, then press **Enter**.
+6. Tell Yap about you: your name, what you do, and what you want help with. Press **Enter** through the fields. (You can leave any field empty.)
+7. Yap installs everything. Wait a few minutes the first time.
+8. On the last screen, pick **Sign in and start Codex now** or **Sign in and start Claude Code now** and press **Enter**.
+9. A **browser window opens for sign-in**. Use Google, Microsoft, or email. Finish there, then come back to the PowerShell window.
+10. Inside the agent, press **Win+H**, say what you want, and press **Enter** to send.
 
 That's it. From then on, type `yap` in any PowerShell window to open the menu again.
 
 > **No microphone?** You can type your message and press Enter. Voice is a shortcut, not a requirement.
+
+## Your agent knows you
+
+On first run Yap asks three short questions and saves the answers on your PC in the Brain folder:
+
+- `Rules/About me.md` — your name, work, what you want help with, your agents, your password manager.
+- `BRAIN_CONTEXT.md` — a short summary your agent reads at the start of every chat.
+- `Projects/Start here.md` — first things to try.
+
+Every agent gets a rule that points to your Brain folder and `Rules/About me.md`. So a new chat can start with:
+
+> "Read my Brain and tell me what you know about me. Then help me with …"
+
+**To change what the agent knows:** open `YapBrain` (or `YapVault` in Obsidian) and edit `Rules/About me.md`. Changes apply to the next chat.
+
+## Signing in
+
+You need a **ChatGPT account** for Codex or a **Claude account** for Claude Code (Claude Pro, Max, Team or Console). Both open a browser window and both accept **Google sign-in** on their sign-in pages.
+
+- **Browser does not open:** copy the link from PowerShell into your browser.
+- **The browser shows a code instead of returning:** paste the code into PowerShell.
+- **Try again later:** type `yap signin codex` or `yap signin claude`.
+- **Still stuck:** `codex login --device-auth` signs in with a link and a one-time code on your phone.
 
 ## What to say first
 
@@ -64,9 +90,12 @@ Yap ticks **both** by default. Try each one on a real task and use the one you l
 - **The agent app itself** — installs Codex and/or Claude Code (and Freebuff if selected), including Node.js when needed.
 - **A shared rulebook** — every agent gets the same short rules: stay concise, check its own work, never store secrets, and stop instead of retrying a failing approach forever.
 - **13 reusable skills** — planning, debugging, code review, design, verification, checkpoints and more. Agents load only the skill a task needs.
-- **A Brain folder** — a plain folder of notes (`YapBrain`, or `YapVault` if you use Obsidian). Your agent reads it at the start of each chat, so your projects, rules and decisions carry over.
+- **A Brain folder** — a plain folder of notes (`YapBrain`, or `YapVault` if you use Obsidian). Yap fills in `Rules/About me.md` during setup. Your agent reads the Brain at the start of each chat, so your projects, rules and decisions carry over.
+- **Obsidian, ready to open** — if you pick the Obsidian option, Yap installs Obsidian when missing, creates `YapVault`, and adds it to Obsidian's vault list. The ready screen has an **Open my Brain in Obsidian** choice.
+- **Password help (optional)** — Yap never saves passwords in the Brain. If you keep the Password helper on, Yap uses your existing password manager (Bitwarden, 1Password or KeePassXC) or installs free **Bitwarden**, and writes safe password steps to `Playbooks/Passwords.md`.
+- **Sign-in help** — the ready screen checks whether each agent is signed in and walks you through the browser sign-in (Google, Microsoft or email).
 - **Checkpoints** — short save points so a new chat can pick up where the last one stopped.
-- **A `yap` command** — type `yap` to reopen the menu, `yap talk` to start your agent, `yap doctor` to check health.
+- **A `yap` command** — type `yap` to reopen the menu, `yap talk` to start your agent, `yap signin` to sign in, `yap doctor` to check health.
 
 Every change is backed up first. Yap never deletes unrelated files, and uninstalling keeps your Brain folder.
 
@@ -89,15 +118,18 @@ Yap also gives the agent a rule for this, and a copy of these steps lives in you
 |---|---|
 | Open the setup menu | Type `yap` |
 | Start your agent and talk | Type `yap talk`, then press **Win+H** |
+| Sign in to Codex or Claude Code | Type `yap signin codex` or `yap signin claude` |
 | Check that everything works | Type `yap doctor` |
-| Open your Brain folder | Type `yap`, pick **Open my Brain folder** (or open `YapBrain` in Explorer) |
+| Change what the agent knows about you | Open `YapBrain` (or `YapVault`) → `Rules/About me.md` |
+| Open your Brain folder | Type `yap`, pick **Open my Brain folder** (or **Open my Brain in Obsidian**) |
 | Update Yap and your agents | Run the one-line command again; it is safe to repeat |
 | Remove Yap (keeps your Brain) | Type `yap uninstall` |
 
 ## Privacy and safety
 
 - Yap runs on your computer. It has no server, no account and no telemetry.
-- Your prompts and your Brain stay on your PC. Sign-in is handled by Codex or Claude Code directly.
+- Your prompts, your Brain and your About me answers stay on your PC. Sign-in is handled by Codex or Claude Code directly in your browser.
+- Yap never stores passwords. The optional password helper installs or uses a real password manager (Bitwarden, 1Password or KeePassXC) and tells the agent never to ask for a password in chat.
 - Never put passwords, API keys or patient data in the Brain folder. Yap redacts common secret patterns in checkpoints, but it cannot catch everything.
 - Every file edit is backed up and recorded in a SHA-256 manifest, so `yap uninstall` can restore your original settings.
 - Yap is an independent open-source project under the [MIT License](LICENSE). It is **not affiliated with, endorsed by, or sponsored by** Anthropic, OpenAI, Freebuff, GitHub, Google, or Obsidian.
@@ -124,6 +156,7 @@ Install Yap from https://github.com/arbhlabs/yap for my current environment. Det
 python scripts/install_core.py --dry-run --clients codex,claude --brain markdown
 python scripts/install_core.py --clients codex,claude --brain obsidian
 python scripts/yap.py doctor --json
+python scripts/yap.py signin codex --dry-run
 python scripts/install_core.py --uninstall
 python scripts/install_core.py --rollback "$HOME/.yap/manifests/<timestamp>.json"
 
@@ -154,14 +187,15 @@ yap/
   bootstrap.ps1            One-line Windows bootstrapper (elevates, downloads, finds Python, opens the menu)
   yap.ps1                  `yap` launcher for a local clone
   scripts/
-    yap_tui.py             Terminal GUI (stdlib only)
-    yap.py                 `yap` command: menu, talk, doctor, install, plan
-    yap_setup.py           Agent app detection, install planning, streaming commands
+    yap_tui.py             Terminal GUI (stdlib only): agents → options → about you → install → done
+    yap.py                 `yap` command: menu, talk, signin, doctor, install, plan
+    yap_setup.py           Agent app installs, sign-in checks, Obsidian/Bitwarden detection, streaming commands
+    yap_onboard.py         Writes Rules/About me.md, updates BRAIN_CONTEXT.md, registers the Obsidian vault
     install_core.py        Transactional installer, rollback, uninstall
     checkpoint.py          Portable checkpoint save / restore-once CLI
     doctor.py              Health check (human + JSON)
     sanitize_report.py     Strict privacy and credential scanner
-  core/                    Rules, 13 skills, Brain templates, checkpoint engine
+  core/                    Rules (with Brain path), 13 skills, Brain templates (About me, Passwords, when-stuck), checkpoint engine
   adapters/                Per-client metadata and hook bridges
   tests/                   Unit tests (install, rollback, uninstall, checkpoint, TUI, setup)
   demo/                    Original v0.1.0 launch reel assets (historical, under the old name)

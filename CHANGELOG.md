@@ -3,6 +3,20 @@
 All notable changes to Yap will be documented in this file.
 Yap is the new name of the project previously published as **Agent Stack**.
 
+## [1.1.0] - 2026-12-23
+
+### Added
+- **"About you" onboarding step** in the setup menu (name, work, what to help with). Yap writes `Rules/About me.md`, fills the template sections of `BRAIN_CONTEXT.md`, and creates `Projects/Start here.md`, so every agent knows the user from the first chat.
+- **Brain path in every agent's rules.** The installer replaces the `{{BRAIN_PATH}}` placeholder in `GLOBAL_RULES.md` with the real Brain folder and points at `BRAIN_CONTEXT.md` and `Rules/About me.md`.
+- **Obsidian auto setup.** Choosing the Obsidian vault installs Obsidian with winget when missing, creates `YapVault`, registers it in `%APPDATA%\obsidian\obsidian.json` (one-time backup kept), and adds **Open my Brain in Obsidian** to the ready screen.
+- **Guided sign-in.** The worker checks `codex login status` and `claude auth status`. The ready screen shows signed-in state and offers **Sign in and start Codex now** / **Sign in and start Claude Code now**, which run `codex login` or `claude auth login` in the browser, then start the agent. New `yap signin [client]` command.
+- **Optional password helper.** Detects Bitwarden, 1Password or KeePassXC; otherwise installs free Bitwarden with winget. Adds safe password rules and `Playbooks/Passwords.md`; Yap never stores passwords in the Brain.
+- New tests for memory/rules injection, onboarding notes, Obsidian registration, password detection, sign-in status commands, the full onboarding worker, and `yap signin`.
+
+### Changed
+- The setup menu now has three steps: agents, options (Brain / Passwords / Voice tips), and about you.
+- README and docs updated for memory, sign-in, Obsidian, and password help.
+
 ## [1.0.0] - 2026-12-23
 
 ### Added

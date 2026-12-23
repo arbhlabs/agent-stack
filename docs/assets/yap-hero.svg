@@ -42,7 +42,7 @@
   <text x="600" y="286" text-anchor="middle" font-family="ui-monospace,'Cascadia Code',Consolas,monospace" font-size="15" fill="#94a3b8">One command. Then just yap.</text>
 
   <!-- heading -->
-  <text x="286" y="334" font-family="ui-monospace,'Cascadia Code',Consolas,monospace" font-size="17" font-weight="700" fill="#e2e8f0">Step 1 of 2 · Pick your AI agent</text>
+  <text x="286" y="334" font-family="ui-monospace,'Cascadia Code',Consolas,monospace" font-size="17" font-weight="700" fill="#e2e8f0">Step 1 of 3 · Pick your AI agent</text>
   <text x="286" y="356" font-family="ui-monospace,'Cascadia Code',Consolas,monospace" font-size="13" fill="#94a3b8">You can pick more than one. Most people start with Codex or Claude Code.</text>
 
   <!-- rows -->
@@ -79,7 +79,7 @@
 
   <!-- tagline below -->
   <text x="600" y="714" text-anchor="middle" font-family="ui-sans-serif,'Segoe UI',system-ui,sans-serif" font-size="20" fill="#cbd5e1">
-    Talk to your AI agent. <tspan fill="url(#warm)" font-weight="700">No setup skills needed.</tspan>
+    Knows your name. Remembers your work. <tspan fill="url(#warm)" font-weight="700">Just talk.</tspan>
   </text>
   <text x="600" y="742" text-anchor="middle" font-family="ui-monospace,'Cascadia Code',Consolas,monospace" font-size="14" fill="#64748b">irm https://raw.githubusercontent.com/arbhlabs/yap/main/bootstrap.ps1 | iex</text>
 </svg>
