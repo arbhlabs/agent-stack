@@ -17,6 +17,16 @@ One installer for shared AI-agent skills, memory, checkpoints, and guardrails ac
 
 See [docs/evidence.md](docs/evidence.md) for methodology, reproduction commands, and limitations.
 
+## Install with your AI agent
+
+Copy this prompt into Codex, Freebuff, OpenCode, or another coding agent with terminal access.
+
+```text
+Install Agent Stack from https://github.com/arbhlabs/agent-stack for my current environment. Detect my OS and agent. Clone it to a persistent local folder if it is not already present; preserve existing files and use the repository's installer. Preview with dry-run first, then install with automatic client detection and a Markdown Brain (use Obsidian if I already use it). On Windows use install.ps1; on macOS/Linux use install.sh. Run the repository's doctor check and report what actually installed. If my agent is unsupported, explain that clearly and use the provided portable rules and skills only if compatible, preserving my existing configuration. Do not change models, expose secrets, or overwrite unrelated settings.
+```
+
+The installer manages the clients listed below. Other agents may need manual integration. Keep the cloned folder because installed hooks can reference it.
+
 ## Three-Step Quick Start
 
 ### Windows (PowerShell)
