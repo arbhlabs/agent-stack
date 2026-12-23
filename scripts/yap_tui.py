@@ -739,11 +739,12 @@ def _run_install(state: dict[str, Any]) -> None:
     while done_payload is None:
         try:
             while True:
-                kind, payload = out.get_nowait()
+                message = out.get_nowait()
+                kind = message[0]
                 if kind == "log":
-                    state["log"].append(payload)
+                    state["log"].append(str(message[1]))
                 elif kind == "step":
-                    label, status = payload[0], payload[1]
+                    label, status = message[1], message[2]
                     found = False
                     for item in steps:
                         if item[0] == label:
@@ -753,10 +754,15 @@ def _run_install(state: dict[str, Any]) -> None:
                     if not found:
                         steps.append([label, status])
                 elif kind == "done":
-                    done_payload = payload
+                    done_payload = message[1]
                     break
         except queue.Empty:
             pass
+        if done_payload is None and not worker.is_alive() and out.empty():
+            # The worker stopped without a result. Never leave the screen spinning.
+            state["error"] = "Setup stopped early. Check the log lines above."
+            done_payload = {"ok": False, "apps": {}, "report": {}, "login": {}, "manager": None, "warnings": [], "obsidian_ok": False}
+            break
         state["steps"] = [(s[0], s[1]) for s in steps]
         state["spinner"] += 1
         _draw(state)
@@ -816,7 +822,7 @@ def run_tui(repo_root: pathlib.Path | None = None, argv: list[str] | None = None
     parser = argparse.ArgumentParser(prog="yap", description="Yap terminal setup menu.")
     parser.add_argument("--dry-run", action="store_true", help="Preview the plan without changing files.")
     parser.add_argument("--home", default=None, help="Target home folder (for tests).")
-    args = parser.parse_args(argv or [])
+    args = parser.parse_args(sys.argv[1:] if argv is None else argv)
     home_path = pathlib.Path(args.home or home or pathlib.Path.home()).resolve()
     state = new_state(home_path, dry_run=args.dry_run)
 

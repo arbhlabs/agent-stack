@@ -433,7 +433,7 @@ def build_plan(
         brain_dir = home / "YapBrain"
     steps.append({"kind": "stack", "clients": clients, "brain_mode": brain_mode, "brain_dir": str(brain_dir) if brain_dir else None})
     return {
-        "version": "1.1.0",
+        "version": "1.1.1",
         "home": str(home),
         "clients": clients,
         "brain_mode": brain_mode,

@@ -23,7 +23,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from core import checkpoint_engine  # noqa: E402
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 MARKER_START = "<!-- YAP:START -->"
 MARKER_END = "<!-- YAP:END -->"
 # Markers written by the earlier "Agent Stack" name. Install cleans them up so
@@ -582,6 +582,16 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  - {f['client']}: FAILED ({f['error']})")
         if report.get("manifest"):
             print(f"Manifest: {report['manifest']}")
+        if report.get("restored") is not None:
+            restored = report.get("restored") or []
+            removed = report.get("removed") or []
+            print(f"Restored {len(restored)} original file(s), removed {len(removed)} Yap entries.")
+            for item in restored:
+                print(f"  restored: {item}")
+            for item in removed:
+                print(f"  removed:  {item}")
+        if report.get("skipped_brain"):
+            print(f"Kept {len(report['skipped_brain'])} Brain file(s).")
     return 0 if report.get("status") in {"ok", "nothing_to_uninstall"} else 1
 
 

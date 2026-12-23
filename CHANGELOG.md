@@ -3,6 +3,16 @@
 All notable changes to Yap will be documented in this file.
 Yap is the new name of the project previously published as **Agent Stack**.
 
+## [1.1.1] - 2026-12-23
+
+### Fixed
+- **Setup menu crashed after "About you".** Pressing Enter on the last question raised `ValueError: too many values to unpack` in `_run_install` because install step messages have three parts. The menu now reads the step label and status correctly, and the install screen can no longer spin forever if the worker stops without a result.
+- **`--dry-run` and `--home` were ignored when running the menu script directly**, so a preview could perform a real install into the real profile. `yap_tui.py` now reads the command-line arguments; `yap menu --dry-run --home <dir>` and direct runs stay isolated.
+- **`yap uninstall` printed nothing about what it changed.** It now lists restored original files, removed Yap entries, and the Brain files it kept.
+
+### Added
+- Regression tests for the install queue handling, a stopped worker, and command-line argument parsing (36 tests total).
+
 ## [1.1.0] - 2026-12-23
 
 ### Added
