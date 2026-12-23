@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Agent Stack follows the spirit of the Contributor Covenant.
+Yap follows the spirit of the Contributor Covenant.
 
 - Be respectful, constructive, and direct in reviews and issues.
 - Assume good intent and focus feedback on code, behavior, and evidence.

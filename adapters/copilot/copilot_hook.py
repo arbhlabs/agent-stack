@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GitHub Copilot lifecycle hook bridge for Agent Stack."""
+"""GitHub Copilot lifecycle hook bridge for Yap."""
 
 from __future__ import annotations
 
@@ -33,14 +33,18 @@ def handle_payload(
 
 def main() -> int:
     try:
-        vault = pathlib.Path(os.environ.get("AGENT_STACK_BRAIN", pathlib.Path.home() / "AgentStackBrain"))
+        vault = pathlib.Path(
+            os.environ.get("YAP_BRAIN")
+            or os.environ.get("AGENT_STACK_BRAIN")
+            or pathlib.Path.home() / "YapBrain"
+        )
         payload = json.load(sys.stdin)
         if not isinstance(payload, dict):
             raise TypeError("hook input must be a JSON object")
         print(json.dumps(handle_payload(payload, vault=vault), ensure_ascii=False))
         return 0
     except Exception as error:
-        print(f"Agent Stack Copilot hook failed open: {type(error).__name__}", file=sys.stderr)
+        print(f"Yap Copilot hook failed open: {type(error).__name__}", file=sys.stderr)
         print("{}")
         return 0
 

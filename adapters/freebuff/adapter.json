@@ -29,6 +29,6 @@
   },
   "hooks": {
     "supported": false,
-    "reason": "Freebuff SDK hooks are a no-op; Desktop hooks are user-approved app settings, not installed by Agent Stack."
+    "reason": "Freebuff SDK hooks are a no-op; Desktop hooks are user-approved app settings, not installed by Yap."
   }
 }

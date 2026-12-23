@@ -27,7 +27,12 @@ Thumbs.db
 # Local private skills or checkpoints (never committed)
 private-skills/
 checkpoints/
-.agent-stack-local/
+.yap-local/
+tmp-profile/
+
+# Local project instruction files generated per machine
+/AGENTS.md
+demo/scripts/eleven_vo*
 
 # Local-only music & preview renders (never committed or released)
 *mr_popular*

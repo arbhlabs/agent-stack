@@ -1,16 +1,16 @@
 # Freebuff Desktop and CLI
 
-Agent Stack supports Freebuff Desktop and the Freebuff CLI (`npm install -g freebuff`, verified against CLI `0.2.26`). Freebuff is not affiliated with Agent Stack.
+Yap supports Freebuff Desktop and the Freebuff CLI (`npm install -g freebuff`, verified against CLI `0.2.26`). Freebuff is not affiliated with Yap.
 
-## What Agent Stack installs for Freebuff
+## What Yap installs for Freebuff
 
 | Item | Path | Notes |
 |---|---|---|
-| Global rules block | `~/.AGENTS.md` | Marked with `<!-- AGENT-STACK:START -->` / `<!-- AGENT-STACK:END -->`. Existing text is preserved. |
+| Global rules block | `~/.AGENTS.md` | Marked with `<!-- YAP:START -->` / `<!-- YAP:END -->`. Existing text is preserved. |
 | Lazy skills | `~/.agents/skills/<name>/SKILL.md` | The same shared folder Codex uses. Installed once, skipped on repeat runs. |
-| Portable Brain | `~/AgentStackBrain/` or `~/AgentStackVault/` | Optional. Works without Obsidian (`--brain markdown`). |
+| Portable Brain | `~/YapBrain/` or `~/YapVault/` | Optional. Works without Obsidian (`--brain markdown`). |
 
-Agent Stack does **not** modify `~/.config/manicode/`, `~/.config/freebuff-desktop/state.json`, or any project `.freebuff/` folder. Those hold login state, chat history, and project data. Credentials and transcripts stay out of the repository and out of the Brain.
+Yap does **not** modify `~/.config/manicode/`, `~/.config/freebuff-desktop/state.json`, or any project `.freebuff/` folder. Those hold login state, chat history, and project data. Credentials and transcripts stay out of the repository and out of the Brain.
 
 ## Setup
 
@@ -38,7 +38,7 @@ python3 scripts/doctor.py
 
 Freebuff Desktop reads the project root `AGENTS.md`, but **project instructions are off by default**. Turn them on in Freebuff Desktop settings before you depend on them. The global `~/.AGENTS.md` that the SDK/CLI reads is a separate file.
 
-To give a project the compact Agent Stack rule block, copy the block from [`adapters/freebuff/project-AGENTS.md`](../adapters/freebuff/project-AGENTS.md) into the project's `AGENTS.md`. Keep it short: Freebuff truncates instruction files after 64,000 characters.
+To give a project the compact Yap rule block, copy the block from [`adapters/freebuff/project-AGENTS.md`](../adapters/freebuff/project-AGENTS.md) into the project's `AGENTS.md`. Keep it short: Freebuff truncates instruction files after 64,000 characters.
 
 ### Skill discovery
 
@@ -47,17 +47,17 @@ Freebuff discovers Markdown skills as `<name>/SKILL.md` with YAML frontmatter (`
 - Project: `.agents/skills/` and `.claude/skills/`
 - Home (CLI): `~/.agents/skills/` and `~/.claude/skills/`
 
-Agent Stack installs 13 portable skills into `~/.agents/skills/`. Load only the skill whose description matches the task; do not paste all skill bodies into a prompt. Private skills stay external via `--private-skills <path>` and are copied only when you opt in.
+Yap installs 13 portable skills into `~/.agents/skills/`. Load only the skill whose description matches the task; do not paste all skill bodies into a prompt. Private skills stay external via `--private-skills <path>` and are copied only when you opt in.
 
 ## Compaction and model selection
 
-**Codex and Claude Code:** Agent Stack does not change your existing auto-compaction settings. A 180K limit such as Codex `model_auto_compact_token_limit = 180000` or Claude Code `autoCompactWindow` stays exactly as you set it. The installer only adds its own marked rules block, skills, and its own hook key.
+**Codex and Claude Code:** Yap does not change your existing auto-compaction settings. A 180K limit such as Codex `model_auto_compact_token_limit = 180000` or Claude Code `autoCompactWindow` stays exactly as you set it. The installer only adds its own marked rules block, skills, and its own hook key.
 
-**Freebuff:** there is **no documented user configuration key** for a custom auto-compaction token threshold. Checked against Freebuff Desktop `0.0.212` and CLI `0.2.26`: no user setting controls a 180K auto-compact threshold, and Agent Stack does not write an invented key. Freebuff compacts automatically near 80% of the selected model's context window, and `/compact` shortens a chat manually. Instead it gives you portable checkpoints:
+**Freebuff:** there is **no documented user configuration key** for a custom auto-compaction token threshold. Checked against Freebuff Desktop `0.0.212` and CLI `0.2.26`: no user setting controls a 180K auto-compact threshold, and Yap does not write an invented key. Freebuff compacts automatically near 80% of the selected model's context window, and `/compact` shortens a chat manually. Instead it gives you portable checkpoints:
 
 ```bash
 # Save before /compact, handoff, or end of session
-python scripts/checkpoint.py save --brain ~/AgentStackBrain \
+python scripts/checkpoint.py save --brain ~/YapBrain \
   --goal "Wire Freebuff adapter" \
   --decision "Reuse ~/.agents/skills" \
   --file "adapters/freebuff/adapter.json" \
@@ -66,7 +66,7 @@ python scripts/checkpoint.py save --brain ~/AgentStackBrain \
   --session my-task --cwd "$PWD"
 
 # Restore once when continuing
-python scripts/checkpoint.py restore --brain ~/AgentStackBrain \
+python scripts/checkpoint.py restore --brain ~/YapBrain \
   --session my-task --cwd "$PWD"
 ```
 
@@ -78,6 +78,6 @@ The checkpoint contains the goal, decisions, changed files, test results, and ne
 
 ## Health check and lifecycle
 
-`doctor` for Freebuff checks that `~/.AGENTS.md` has the Agent Stack marker and that at least one `SKILL.md` exists under `~/.agents/skills/`. `--dry-run`, idempotent re-install, `--rollback <manifest>`, and `--uninstall` all work the same way as for other clients. Uninstall restores your original `~/.AGENTS.md` and keeps your Brain.
+`doctor` for Freebuff checks that `~/.AGENTS.md` has the Yap marker and that at least one `SKILL.md` exists under `~/.agents/skills/`. `--dry-run`, idempotent re-install, `--rollback <manifest>`, and `--uninstall` all work the same way as for other clients. Uninstall restores your original `~/.AGENTS.md` and keeps your Brain.
 
-**Limitation:** Freebuff SDK file-change hooks are not supported (the hook runner is a no-op). Agent Stack does not install hooks for Freebuff. Checkpoint save/restore is manual or agent-driven through the rules and the `checkpoint-resume` skill, not automatic.
+**Limitation:** Freebuff SDK file-change hooks are not supported (the hook runner is a no-op). Yap does not install hooks for Freebuff. Checkpoint save/restore is manual or agent-driven through the rules and the `checkpoint-resume` skill, not automatic.

@@ -39,8 +39,8 @@ class TestFreebuffAdapter(unittest.TestCase):
             self.assertTrue(dry["dry_run"])
             self.assertGreater(dry["changed_count"], 0)
             self.assertEqual(agents_md.read_text(encoding="utf-8"), original)
-            self.assertFalse((home / "AgentStackBrain").exists())
-            self.assertFalse((home / ".agent-stack").exists())
+            self.assertFalse((home / "YapBrain").exists())
+            self.assertFalse((home / ".yap").exists())
 
             # Fresh install preserves existing rules and unrelated settings.
             first = install_core.run_install(install_core.parse_args(argv))
@@ -48,7 +48,7 @@ class TestFreebuffAdapter(unittest.TestCase):
             self.assertGreater(first["changed_count"], 0)
             text = agents_md.read_text(encoding="utf-8")
             self.assertIn("Do not delete this.", text)
-            self.assertIn("AGENT-STACK:START", text)
+            self.assertIn("YAP:START", text)
             self.assertIn("Freebuff checkpoint and resume", text)
             # Markdown skill discovery: valid SKILL.md frontmatter in ~/.agents/skills.
             skills_dir = home / ".agents" / "skills"
@@ -64,7 +64,7 @@ class TestFreebuffAdapter(unittest.TestCase):
             self.assertTrue(unrelated.exists())
             self.assertEqual(manicode.read_text(encoding="utf-8"), json.dumps({"theme": "dark"}))
             self.assertEqual(desktop.read_text(encoding="utf-8"), json.dumps({"uiPrefs": {"model": "keep"}}))
-            self.assertTrue((home / "AgentStackBrain" / "BRAIN_CONTEXT.md").exists())
+            self.assertTrue((home / "YapBrain" / "BRAIN_CONTEXT.md").exists())
 
             # Repeated install is a no-op.
             second = install_core.run_install(install_core.parse_args(argv))
@@ -92,9 +92,9 @@ class TestFreebuffAdapter(unittest.TestCase):
             uninst = install_core.run_install(install_core.parse_args(["--profile-root", str(home), "--uninstall"]))
             self.assertEqual(uninst["status"], "ok")
             self.assertEqual(agents_md.read_text(encoding="utf-8"), original)
-            self.assertTrue((home / "AgentStackBrain" / "BRAIN_CONTEXT.md").exists())
+            self.assertTrue((home / "YapBrain" / "BRAIN_CONTEXT.md").exists())
             self.assertTrue(unrelated.exists())
-            self.assertFalse((home / ".agent-stack").exists())
+            self.assertFalse((home / ".yap").exists())
 
     def test_freebuff_and_codex_share_lazy_skills_idempotently(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

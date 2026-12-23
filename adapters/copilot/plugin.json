@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "agent-stack",
+  "name": "yap",
   "description": "Portable local checkpoints and compact Brain context for GitHub Copilot.",
   "version": "0.1.0",
   "author": {
@@ -8,7 +8,7 @@
   },
   "license": "MIT",
   "keywords": [
-    "agent-stack",
+    "yap",
     "checkpoints",
     "brain",
     "skills"

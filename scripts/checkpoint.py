@@ -31,11 +31,11 @@ def _split_items(values: list[str] | None) -> list[str]:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Save or restore-once an Agent Stack checkpoint.")
+    parser = argparse.ArgumentParser(description="Save or restore-once an Yap checkpoint.")
     sub = parser.add_subparsers(dest="command", required=True)
 
     def add_common(p: argparse.ArgumentParser) -> None:
-        p.add_argument("--brain", default=None, help="Brain folder (default: $AGENT_STACK_BRAIN or ~/AgentStackBrain).")
+        p.add_argument("--brain", default=None, help="Brain folder (default: $YAP_BRAIN or ~/YapBrain).")
         p.add_argument("--client", default="freebuff", help="Client label for the checkpoint folder (default: freebuff).")
         p.add_argument("--session", default="default", help="Session identifier (default: default).")
         p.add_argument("--cwd", default=os.getcwd(), help="Working directory bound to the session.")
@@ -58,7 +58,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     brain = pathlib.Path(
-        args.brain or os.environ.get("AGENT_STACK_BRAIN") or pathlib.Path.home() / "AgentStackBrain"
+        args.brain
+        or os.environ.get("YAP_BRAIN")
+        or os.environ.get("AGENT_STACK_BRAIN")
+        or pathlib.Path.home() / "YapBrain"
     ).resolve()
     if args.command == "save":
         result: dict[str, Any] = checkpoint_engine.save_checkpoint(

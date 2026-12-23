@@ -37,7 +37,7 @@ class TestInstallIdempotent(unittest.TestCase):
             settings = json.loads((home / ".claude" / "settings.json").read_text(encoding="utf-8"))
             self.assertEqual(settings["theme"], "dark")
             self.assertEqual(settings["customKey"], 42)
-            self.assertIn("agentStackHooks", settings)
+            self.assertIn("yapHooks", settings)
 
             skills_cfg = json.loads((home / ".gemini" / "config" / "skills.json").read_text(encoding="utf-8"))
             self.assertIn("/user/custom/skills", skills_cfg["skillPaths"])

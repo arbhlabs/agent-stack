@@ -9,7 +9,7 @@
 | Equivalent no-tool Helium Low smoke total (after plugin trim) | `20,295 tokens` | Single no-tool prompt turn |
 | Difference | `10,907 tokens` (~36% lower) | Derived from the two measurements above |
 
-> **Important limitation:** This is **one measured smoke test** on a single Windows workstation with 12 unrelated plugins disabled. Your token usage will vary depending on installed plugins, prompts, model selection, and active skills. Agent Stack does not promise a universal percentage saving.
+> **Important limitation:** This is **one measured smoke test** on a single Windows workstation with 12 unrelated plugins disabled. Your token usage will vary depending on installed plugins, prompts, model selection, and active skills. Yap does not promise a universal percentage saving.
 
 ## Mechanics That Reduce Wasted Context
 - **Lazy skill loading:** only concise skill descriptions are exposed upfront.

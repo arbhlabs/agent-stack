@@ -12,7 +12,7 @@ They are client-neutral and work where lifecycle hooks are unavailable (for exam
 Run before compaction, handoff, or ending a session:
 
 ```bash
-python scripts/checkpoint.py save --brain ~/AgentStackBrain \
+python scripts/checkpoint.py save --brain ~/YapBrain \
   --goal "One sentence outcome" \
   --decision "Chosen approach and why" \
   --file "path/changed.py" \
@@ -28,7 +28,7 @@ Secrets are redacted before writing.
 Run when starting a continuation or a new agent session:
 
 ```bash
-python scripts/checkpoint.py restore --brain ~/AgentStackBrain \
+python scripts/checkpoint.py restore --brain ~/YapBrain \
   --session my-session --cwd "$PWD"
 ```
 

@@ -24,8 +24,8 @@ class TestInstallDryRun(unittest.TestCase):
             self.assertTrue(report["dry_run"])
             self.assertGreater(report["changed_count"], 0)
             self.assertEqual((home / ".claude" / "CLAUDE.md").read_text(encoding="utf-8"), orig_claude)
-            self.assertFalse((home / ".agent-stack").exists())
-            self.assertFalse((home / "AgentStackBrain").exists())
+            self.assertFalse((home / ".yap").exists())
+            self.assertFalse((home / "YapBrain").exists())
 
 
 if __name__ == "__main__":

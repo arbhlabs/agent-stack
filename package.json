@@ -1,19 +1,21 @@
 {
-  "name": "agent-stack",
-  "version": "0.1.0",
+  "name": "yap",
+  "version": "1.0.0",
   "private": true,
-  "description": "One installer for shared AI-agent skills, memory, checkpoints, and guardrails across Claude, Codex, Freebuff, Copilot, and Antigravity.",
+  "description": "One command to set up an AI agent you can talk to - Codex, Claude Code, Freebuff, Copilot and Antigravity - with shared skills, Brain memory, checkpoints and guardrails.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/arbhlabs/agent-stack.git"
+    "url": "https://github.com/arbhlabs/yap.git"
   },
   "scripts": {
     "test": "python -m unittest discover -s tests -v",
     "sanitize": "python scripts/sanitize_report.py --repo . --strict",
-    "doctor": "python scripts/doctor.py"
+    "doctor": "python scripts/doctor.py",
+    "tui": "python scripts/yap_tui.py"
   },
   "keywords": [
+    "yap",
     "ai-agents",
     "claude-code",
     "codex",
@@ -21,6 +23,8 @@
     "github-copilot",
     "antigravity",
     "obsidian",
+    "voice",
+    "windows",
     "developer-tools"
   ]
 }

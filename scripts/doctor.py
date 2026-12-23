@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Health check for an installed Agent Stack profile."""
+"""Health check for an installed Yap profile."""
 
 from __future__ import annotations
 
@@ -9,7 +9,9 @@ import pathlib
 import sys
 from typing import Any
 
-MARKER_START = "<!-- AGENT-STACK:START -->"
+MARKER_START = "<!-- YAP:START -->"
+LEGACY_MARKER_START = "<!-- " + "AGENT-STACK:START -->"
+LEGACY_STATE_DIR = "." + "agent-stack"
 
 
 def _check_json(path: pathlib.Path, required_key: str) -> tuple[bool, str]:
@@ -28,12 +30,18 @@ def _check_marker(path: pathlib.Path) -> tuple[bool, str]:
     if not path.exists():
         return False, f"missing {path.name}"
     text = path.read_text(encoding="utf-8", errors="replace")
-    return (MARKER_START in text, "ok" if MARKER_START in text else "marker not found")
+    if MARKER_START in text:
+        return True, "ok"
+    if LEGACY_MARKER_START in text:
+        return True, "ok (old name; re-run install to update)"
+    return False, "marker not found"
 
 
 def inspect_profile(home: pathlib.Path) -> dict[str, Any]:
     home = home.resolve()
-    latest_path = home / ".agent-stack" / "latest.json"
+    latest_path = home / ".yap" / "latest.json"
+    if not latest_path.exists():
+        latest_path = home / LEGACY_STATE_DIR / "latest.json"
     installed_meta: dict[str, Any] = {}
     if latest_path.exists():
         try:
@@ -49,7 +57,7 @@ def inspect_profile(home: pathlib.Path) -> dict[str, Any]:
     x_ok, x_msg = _check_marker(home / ".codex" / "AGENTS.md")
     checks.append({"client": "codex", "ok": x_ok, "detail": x_msg, "path": str(home / ".codex" / "AGENTS.md")})
 
-    p_path = home / ".copilot" / "plugins" / "agent-stack" / "plugin.json"
+    p_path = home / ".copilot" / "plugins" / "yap" / "plugin.json"
     p_ok, p_msg = _check_json(p_path, "name")
     checks.append({"client": "copilot", "ok": p_ok, "detail": p_msg, "path": str(p_path)})
 
@@ -102,7 +110,7 @@ def inspect_profile(home: pathlib.Path) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Inspect an Agent Stack installation.")
+    parser = argparse.ArgumentParser(description="Inspect an Yap installation.")
     parser.add_argument("--home", default=None, help="Target user home directory.")
     parser.add_argument("--profile-root", default=None, help="Alias for --home.")
     parser.add_argument("--json", action="store_true", help="Output JSON.")
@@ -114,7 +122,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(json.dumps(report, indent=2))
     else:
-        print(f"Agent Stack doctor: {'PASS' if report['ok'] else 'WARN'} ({report['home']})")
+        print(f"Yap doctor: {'PASS' if report['ok'] else 'WARN'} ({report['home']})")
         for c in report["checks"]:
             mark = "PASS" if c["ok"] else "SKIP"
             print(f"  [{mark}] {c['client']}: {c['detail']}")

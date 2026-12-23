@@ -18,11 +18,21 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Run strict privacy sanitizer
         run: python scripts/sanitize_report.py --repo . --strict
+      - name: Check PowerShell scripts parse
+        run: |
+          $errors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseFile("$PWD\bootstrap.ps1", [ref]$null, [ref]$errors)
+          if ($errors) { $errors | ForEach-Object { Write-Error $_.Message }; exit 1 }
+          [void][System.Management.Automation.Language.Parser]::ParseFile("$PWD\yap.ps1", [ref]$null, [ref]$errors)
+          if ($errors) { $errors | ForEach-Object { Write-Error $_.Message }; exit 1 }
       - name: Smoke synthetic install cycle
         run: |
-          $tmp = Join-Path $env:RUNNER_TEMP "agent-stack-smoke"
+          $tmp = Join-Path $env:RUNNER_TEMP "yap-smoke"
+          python scripts/yap.py plan --clients codex,claude --brain markdown --home $tmp --json | Out-Null
           python scripts/install_core.py --dry-run --profile-root $tmp --clients claude,codex,freebuff,copilot,antigravity --brain markdown
           python scripts/install_core.py --profile-root $tmp --clients claude,codex,freebuff,copilot,antigravity --brain markdown
           python scripts/doctor.py --profile-root $tmp --json
           python scripts/install_core.py --profile-root $tmp --clients claude,codex,freebuff,copilot,antigravity --brain markdown
           python scripts/install_core.py --profile-root $tmp --uninstall
+      - name: Bootstrap dry-run
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\bootstrap.ps1 -DryRun -NoElevate -NoPause

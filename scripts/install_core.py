@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Agent Stack installer, uninstaller, and rollback manager.
+"""Yap installer, uninstaller, and rollback manager.
 
 Never requires administrator rights. Makes timestamped backups and a SHA-256
 rollback manifest before every user-file change. Preserves unrelated settings.
@@ -23,8 +23,14 @@ if str(REPO_ROOT) not in sys.path:
 
 from core import checkpoint_engine  # noqa: E402
 
-MARKER_START = "<!-- AGENT-STACK:START -->"
-MARKER_END = "<!-- AGENT-STACK:END -->"
+VERSION = "1.0.0"
+MARKER_START = "<!-- YAP:START -->"
+MARKER_END = "<!-- YAP:END -->"
+# Markers written by the earlier "Agent Stack" name. Install cleans them up so
+# existing installs do not end up with two rule blocks.
+LEGACY_MARKER_START = "<!-- " + "AGENT-STACK:START -->"
+LEGACY_MARKER_END = "<!-- " + "AGENT-STACK:END -->"
+LEGACY_STATE_DIR = "." + "agent-stack"
 SUPPORTED_CLIENTS = ("claude", "codex", "copilot", "antigravity", "freebuff")
 BRAIN_DIRS = ("Daily", "Decisions", "Projects", "Rules", "Playbooks", "Jobs")
 
@@ -75,7 +81,13 @@ def detect_clients(home: pathlib.Path) -> list[str]:
 def resolve_clients(spec: str, home: pathlib.Path) -> list[str]:
     cleaned = spec.strip().lower()
     if cleaned == "auto":
-        return detect_clients(home)
+        found = detect_clients(home)
+        if not found:
+            raise ValueError(
+                "No supported agent was detected. Choose one with --clients "
+                f"({', '.join(SUPPORTED_CLIENTS)})."
+            )
+        return found
     out: list[str] = []
     for item in cleaned.split(","):
         name = item.strip()
@@ -88,10 +100,20 @@ def resolve_clients(spec: str, home: pathlib.Path) -> list[str]:
     return out
 
 
+def _strip_block(existing: str, start: str, end: str) -> str:
+    while start in existing and end in existing:
+        before, rest = existing.split(start, 1)
+        _, after = rest.split(end, 1)
+        combined = (before.rstrip() + "\n\n" + after.lstrip()).strip()
+        existing = (combined + "\n") if combined else ""
+    return existing
+
+
 def merge_markdown_block(existing: str, block: str) -> str:
     block_clean = block.strip()
     if not block_clean.startswith(MARKER_START):
         block_clean = f"{MARKER_START}\n{block_clean}\n{MARKER_END}"
+    existing = _strip_block(existing, LEGACY_MARKER_START, LEGACY_MARKER_END)
     if MARKER_START in existing and MARKER_END in existing:
         before, rest = existing.split(MARKER_START, 1)
         _, after = rest.split(MARKER_END, 1)
@@ -102,12 +124,8 @@ def merge_markdown_block(existing: str, block: str) -> str:
 
 
 def remove_markdown_block(existing: str) -> str:
-    if MARKER_START not in existing or MARKER_END not in existing:
-        return existing
-    before, rest = existing.split(MARKER_START, 1)
-    _, after = rest.split(MARKER_END, 1)
-    combined = (before.rstrip() + "\n\n" + after.lstrip()).strip()
-    return (combined + "\n") if combined else ""
+    existing = _strip_block(existing, LEGACY_MARKER_START, LEGACY_MARKER_END)
+    return _strip_block(existing, MARKER_START, MARKER_END)
 
 
 class Transaction:
@@ -117,8 +135,8 @@ class Transaction:
         self.home = home.resolve()
         self.dry_run = dry_run
         self.operation = operation
-        self.timestamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M%S")
-        self.state_dir = self.home / ".agent-stack"
+        self.timestamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M%S-%f")
+        self.state_dir = self.home / ".yap"
         self.backup_dir = self.state_dir / "backups" / self.timestamp
         self.manifest_dir = self.state_dir / "manifests"
         self.manifest_path = self.manifest_dir / f"{self.timestamp}.json"
@@ -170,7 +188,7 @@ class Transaction:
             return None
         self.manifest_dir.mkdir(parents=True, exist_ok=True)
         payload = {
-            "version": "0.1.0",
+            "version": VERSION,
             "operation": self.operation,
             "timestamp": self.timestamp,
             "home": str(self.home),
@@ -220,7 +238,7 @@ def _install_skills(tx: Transaction, dest_dir: pathlib.Path, private_skills: pat
 def _setup_brain(tx: Transaction, home: pathlib.Path, mode: str) -> pathlib.Path | None:
     if mode == "none":
         return None
-    brain_path = home / ("AgentStackVault" if mode == "obsidian" else "AgentStackBrain")
+    brain_path = home / ("YapVault" if mode == "obsidian" else "YapBrain")
     if not tx.dry_run:
         for sub in BRAIN_DIRS:
             (brain_path / sub).mkdir(parents=True, exist_ok=True)
@@ -232,6 +250,7 @@ def _setup_brain(tx: Transaction, home: pathlib.Path, mode: str) -> pathlib.Path
         (template_dir / "BRAIN_CONTEXT.md", brain_path / "BRAIN_CONTEXT.md"),
         (template_dir / "START_HERE.md", brain_path / "START_HERE.md"),
         (template_dir / "DECISIONS.md", brain_path / "Decisions" / "DECISIONS.md"),
+        (template_dir / "Playbooks" / "when-stuck.md", brain_path / "Playbooks" / "when-stuck.md"),
     ]
     for src, dest in mappings:
         if src.exists() and not dest.exists():
@@ -271,13 +290,13 @@ def install_client(
             settings_path = home / ".claude" / "settings.json"
             data = load_json_safe(settings_path)
             hook_entry = {
-                "name": "agent-stack",
+                "name": "yap",
                 "enabled": True,
                 "engine": str(REPO_ROOT / "core" / "checkpoint_engine.py"),
             }
-            hooks_map = data.setdefault("agentStackHooks", {})
+            hooks_map = data.setdefault("yapHooks", {})
             if not isinstance(hooks_map, dict):
-                raise ValueError(f"Expected object for 'agentStackHooks' in {settings_path}")
+                raise ValueError(f"Expected object for 'yapHooks' in {settings_path}")
             hooks_map["checkpoint"] = hook_entry
             changed |= tx.write_text(settings_path, json.dumps(data, indent=2) + "\n", "claude:hooks")
         return {"client": client, "changed": changed, "status": "ok"}
@@ -298,7 +317,7 @@ def install_client(
         }
 
     if client == "copilot":
-        plugin_dir = home / ".copilot" / "plugins" / "agent-stack"
+        plugin_dir = home / ".copilot" / "plugins" / "yap"
         changed |= tx.copy_file(REPO_ROOT / "adapters" / "copilot" / "plugin.json", plugin_dir / "plugin.json", "copilot:plugin")
         if hooks:
             changed |= tx.copy_file(
@@ -321,14 +340,14 @@ def install_client(
             if ps not in paths_list:
                 paths_list.append(ps)
         skills_data["skillPaths"] = paths_list
-        skills_data["agentStackManaged"] = True
+        skills_data["yapManaged"] = True
         changed |= tx.write_text(skills_path, json.dumps(skills_data, indent=2) + "\n", "antigravity:skills")
 
         if hooks:
             hooks_path = home / ".gemini" / "config" / "hooks.json"
             hooks_data = load_json_safe(hooks_path)
             hook_cmd = f'python "{(REPO_ROOT / "adapters" / "antigravity" / "agy_hook.py").resolve()}"'
-            hooks_data["agent-stack"] = {
+            hooks_data["yap"] = {
                 "enabled": True,
                 "SessionStart": hook_cmd,
                 "Stop": hook_cmd,
@@ -339,67 +358,87 @@ def install_client(
     raise ValueError(f"Unsupported client: {client}")
 
 
+def _manifest_files(state_dir: pathlib.Path) -> list[pathlib.Path]:
+    manifests_dir = state_dir / "manifests"
+    if not manifests_dir.exists():
+        return []
+    return list(manifests_dir.glob("*.json"))
+
+
+def _manifest_sort_key(path: pathlib.Path) -> tuple[str, str]:
+    try:
+        data = load_json_safe(path)
+    except ValueError:
+        data = {}
+    return (str(data.get("timestamp") or path.stem), str(path))
+
+
 def uninstall(home: pathlib.Path, dry_run: bool) -> dict[str, Any]:
-    state_dir = home / ".agent-stack"
-    latest_path = state_dir / "latest.json"
+    state_dirs = [home / ".yap", home / LEGACY_STATE_DIR]
     removed: list[str] = []
     restored: list[str] = []
     skipped: list[str] = []
 
-    if not latest_path.exists():
+    if not any(sd.exists() for sd in state_dirs):
         return {"status": "nothing_to_uninstall", "removed": removed, "restored": restored, "skipped": skipped}
 
-    latest = load_json_safe(latest_path)
-    manifest_file = pathlib.Path(latest.get("manifest") or "")
-    if not manifest_file.exists():
-        return {"status": "manifest_missing", "manifest": str(manifest_file), "removed": removed, "restored": restored}
+    # Read every manifest from oldest to newest. For each path, the first manifest
+    # that touched it holds the true original state (existed, or not), so an edit
+    # followed by a re-install still uninstalls back to the user's own file.
+    manifest_files: list[pathlib.Path] = []
+    for sd in state_dirs:
+        manifest_files.extend(_manifest_files(sd))
+    manifest_files.sort(key=_manifest_sort_key)
 
-    # Walk all manifests from newest to oldest so repeated idempotent installs restore cleanly.
-    manifests_dir = state_dir / "manifests"
-    manifest_files = sorted(manifests_dir.glob("*.json"), reverse=True) if manifests_dir.exists() else [manifest_file]
-    handled: set[str] = set()
+    originals: dict[str, dict[str, Any]] = {}
     for mfile in manifest_files:
-        data = load_json_safe(mfile)
-        for entry in reversed(data.get("changes") or []):
-            owner = str(entry.get("owner") or "")
-            if owner == "brain":
-                skipped.append(entry["path"])
-                continue
-            target = pathlib.Path(entry["path"])
-            if str(target) in handled:
-                continue
-            handled.add(str(target))
-            if entry.get("existed") and entry.get("backup"):
-                bkp = pathlib.Path(entry["backup"])
-                if bkp.exists():
-                    if not dry_run:
-                        target.parent.mkdir(parents=True, exist_ok=True)
-                        shutil.copy2(bkp, target)
-                    restored.append(str(target))
-            else:
-                if target.exists():
-                    if not dry_run:
-                        target.unlink(missing_ok=True)
-                    removed.append(str(target))
-        if not dry_run:
-            # Prune empty directories created for owned skills/plugins
-            for rel in (
-                ".claude/skills",
-                ".agents/skills",
-                ".copilot/plugins/agent-stack/hooks",
-                ".copilot/plugins/agent-stack",
-            ):
-                base = home / rel
-                if base.exists():
-                    for sub in sorted(base.rglob("*"), reverse=True):
-                        if sub.is_dir() and not any(sub.iterdir()):
-                            sub.rmdir()
-                    if base.exists() and not any(base.iterdir()):
-                        base.rmdir()
+        try:
+            data = load_json_safe(mfile)
+        except ValueError:
+            continue
+        for entry in data.get("changes") or []:
+            path_str = str(entry.get("path") or "")
+            if path_str and path_str not in originals:
+                originals[path_str] = entry
+
+    for path_str, entry in originals.items():
+        owner = str(entry.get("owner") or "")
+        if owner == "brain":
+            skipped.append(path_str)
+            continue
+        target = pathlib.Path(path_str)
+        if entry.get("existed") and entry.get("backup"):
+            bkp = pathlib.Path(entry["backup"])
+            if bkp.exists():
+                if not dry_run:
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(bkp, target)
+                restored.append(path_str)
+        elif target.exists():
+            if not dry_run:
+                target.unlink(missing_ok=True)
+            removed.append(path_str)
 
     if not dry_run:
-        # Remove Agent Stack state metadata (never delete user's Brain vault)
-        shutil.rmtree(state_dir, ignore_errors=True)
+        # Prune empty directories created for owned skills/plugins
+        for rel in (
+            ".claude/skills",
+            ".agents/skills",
+            ".copilot/plugins/yap/hooks",
+            ".copilot/plugins/yap",
+            ".copilot/plugins/" + "agent-stack/hooks",
+            ".copilot/plugins/" + "agent-stack",
+        ):
+            base = home / rel
+            if base.exists():
+                for sub in sorted(base.rglob("*"), reverse=True):
+                    if sub.is_dir() and not any(sub.iterdir()):
+                        sub.rmdir()
+                if base.exists() and not any(base.iterdir()):
+                    base.rmdir()
+        # Remove Yap state metadata (never delete user's Brain vault)
+        for sd in state_dirs:
+            shutil.rmtree(sd, ignore_errors=True)
 
     return {
         "status": "ok",
@@ -415,6 +454,8 @@ def rollback_manifest(manifest_path: pathlib.Path, dry_run: bool) -> dict[str, A
     restored: list[str] = []
     removed: list[str] = []
     for entry in reversed(data.get("changes") or []):
+        if str(entry.get("owner") or "") == "brain":
+            continue
         target = pathlib.Path(entry["path"])
         if entry.get("existed") and entry.get("backup"):
             bkp = pathlib.Path(entry["backup"])
@@ -460,9 +501,11 @@ def run_install(args: argparse.Namespace) -> dict[str, Any]:
             failed.append({"client": client, "error": str(exc)})
 
     manifest_path = None
-    if not failed and tx.changes:
+    if tx.changes:
+        # Record whatever changed, even when one client failed, so rollback and
+        # uninstall can always clean up a partial install.
         manifest_path = tx.save_manifest(clients, args.brain, brain_path)
-    elif not failed and not tx.changes and not args.dry_run and not (home / ".agent-stack" / "latest.json").exists():
+    elif not failed and not args.dry_run and not (home / ".yap" / "latest.json").exists():
         manifest_path = tx.save_manifest(clients, args.brain, brain_path)
 
     return {
@@ -480,7 +523,7 @@ def run_install(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Install, uninstall, or roll back Agent Stack.")
+    parser = argparse.ArgumentParser(description="Install, uninstall, or roll back Yap.")
     parser.add_argument("--dry-run", action="store_true", help="Preview changes without modifying files.")
     parser.add_argument("--home", default=None, help="Target user home directory.")
     parser.add_argument("--profile-root", default=None, help="Alias for --home (useful for test profiles).")
@@ -488,7 +531,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--clients", default="auto", help="auto or comma-separated list of clients.")
     parser.add_argument("--private-skills", default=None, help="Optional user-owned private skills directory.")
     parser.add_argument("--no-hooks", action="store_true", help="Skip installing lifecycle hooks.")
-    parser.add_argument("--uninstall", action="store_true", help="Remove entries owned by Agent Stack.")
+    parser.add_argument("--uninstall", action="store_true", help="Remove entries owned by Yap.")
     parser.add_argument("--rollback", default=None, help="Rollback from a specific manifest JSON path.")
     parser.add_argument("--json", action="store_true", help="Print machine-readable JSON output.")
     return parser.parse_args(argv)
@@ -509,7 +552,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(json.dumps(report, indent=2))
     else:
-        print(f"Agent Stack ({'dry-run' if args.dry_run else report['status']}): home={report.get('home', '')}")
+        print(f"Yap ({'dry-run' if args.dry_run else report['status']}): home={report.get('home', '')}")
         for c in report.get("clients", []):
             state = "changed" if c["changed"] else "unchanged"
             print(f"  - {c['client']}: {state}")

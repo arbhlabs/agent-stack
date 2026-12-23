@@ -123,7 +123,7 @@ def compact_context(path: pathlib.Path, limit: int = DEFAULT_CONTEXT_LIMIT) -> s
     text = redact_secrets(path.read_text(encoding="utf-8", errors="replace").strip())
     if len(text) <= limit:
         return text
-    return text[:limit].rstrip() + "\n\n[Brain context truncated by Agent Stack hook.]"
+    return text[:limit].rstrip() + "\n\n[Brain context truncated by Yap hook.]"
 
 
 def normalize_event_name(event: dict[str, Any]) -> str:
@@ -257,7 +257,7 @@ def handle_event(
             state = read_state(paths.state)
             generation = int(state.get("generation") or 0)
             restored_generation = int(state.get("restored_generation") or 0)
-            parts: list[str] = ["AGENT_STACK_ACTIVE"]
+            parts: list[str] = ["YAP_ACTIVE"]
 
             restored = False
             if generation > restored_generation and paths.note.exists():

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Strict privacy and credential scanner for Agent Stack."""
+"""Strict privacy and credential scanner for Yap."""
 
 from __future__ import annotations
 

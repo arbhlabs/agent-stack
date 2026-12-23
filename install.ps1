@@ -3,7 +3,7 @@ param(
     [string]$HomeDir,
     [string]$ProfileRoot,
     [ValidateSet("obsidian", "markdown", "none")]
-    [string]$Brain = "markdown",
+    [string]$Brain = "",
     [string]$Clients = "auto",
     [string]$PrivateSkills,
     [switch]$NoHooks,

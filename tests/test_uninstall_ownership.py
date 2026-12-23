@@ -29,15 +29,15 @@ class TestUninstallOwnership(unittest.TestCase):
                 install_core.parse_args(["--profile-root", str(home), "--clients", "claude,codex,copilot,antigravity", "--brain", "markdown"])
             )
             self.assertEqual(install_report["status"], "ok")
-            self.assertIn("AGENT-STACK:START", claude_md.read_text(encoding="utf-8"))
+            self.assertIn("YAP:START", claude_md.read_text(encoding="utf-8"))
 
             uninst = install_core.run_install(install_core.parse_args(["--profile-root", str(home), "--uninstall"]))
             self.assertEqual(uninst["status"], "ok")
             self.assertEqual(claude_md.read_text(encoding="utf-8"), original_md)
             self.assertEqual(settings.read_text(encoding="utf-8"), original_settings)
             self.assertTrue(unrelated.exists())
-            self.assertTrue((home / "AgentStackBrain" / "BRAIN_CONTEXT.md").exists())
-            self.assertFalse((home / ".agent-stack").exists())
+            self.assertTrue((home / "YapBrain" / "BRAIN_CONTEXT.md").exists())
+            self.assertFalse((home / ".yap").exists())
 
 
 if __name__ == "__main__":

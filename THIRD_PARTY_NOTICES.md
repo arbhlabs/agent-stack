@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-All code, rules, skills, documentation, vector graphics, and audio assets in `arbhlabs/agent-stack` are original implementations created for this release under the MIT License, except where standard open-source runtime tools are referenced as dependencies.
+All code, rules, skills, documentation, vector graphics, and audio assets in `arbhlabs/yap` are original implementations created for this release under the MIT License, except where standard open-source runtime tools are referenced as dependencies.
 
 ## Referenced Runtime Tools (Not Bundled)
 
@@ -12,7 +12,7 @@ All code, rules, skills, documentation, vector graphics, and audio assets in `ar
 
 ## Trademark Disclaimer
 
-Agent Stack is an independent open-source project and is **not affiliated with, endorsed by, or sponsored by** Anthropic (Claude / Claude Code), OpenAI (Codex), GitHub (Copilot), Google (Antigravity / Gemini), or Obsidian (Dynalist Inc.). Product names are used solely to describe interoperability.
+Yap is an independent open-source project and is **not affiliated with, endorsed by, or sponsored by** Anthropic (Claude / Claude Code), OpenAI (Codex), GitHub (Copilot), Google (Antigravity / Gemini), or Obsidian (Dynalist Inc.). Product names are used solely to describe interoperability.
 
 ## Original Content Note
 

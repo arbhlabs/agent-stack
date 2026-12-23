@@ -36,7 +36,7 @@ class TestCheckpointRestoreOnce(unittest.TestCase):
             }
             first_start = agy_hook.handle_payload(start_payload, vault=vault)
             msg1 = first_start["injectSteps"][0]["systemMessage"]["systemMessage"]
-            self.assertIn("AGENT_STACK_ANTIGRAVITY_ACTIVE", msg1)
+            self.assertIn("YAP_ANTIGRAVITY_ACTIVE", msg1)
             self.assertIn("checkpoint (gen 1)", msg1)
             self.assertNotIn(fake_secret, msg1)
             self.assertIn("[REDACTED]", msg1)
