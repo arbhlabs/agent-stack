@@ -13,6 +13,8 @@ Yap sets up an AI agent on your Windows PC — **Codex**, **Claude Code**, or bo
 It asks your name and your work once, so the agent **remembers you**. It sets up your Brain folder (Obsidian if you use it), helps you sign in, and then you press **Win+H** and talk.
 No coding, no config files, no setup skills needed.
 
+> **New in v1.1.2:** every agent opens your Brain on the first message of a new chat, before it replies. You do not need to tell it to read your Brain. See the [changelog](CHANGELOG.md).
+
 ---
 
 ## Quick start (Windows)
@@ -88,7 +90,7 @@ Yap ticks **both** by default. Try each one on a real task and use the one you l
 ## What Yap sets up
 
 - **The agent app itself** — installs Codex and/or Claude Code (and Freebuff if selected), including Node.js when needed.
-- **A shared rulebook** — every agent gets the same short rules: stay concise, check its own work, never store secrets, and stop instead of retrying a failing approach forever.
+- **A shared rulebook** — every agent gets the same short rules: read your Brain before its first reply, stay concise, check its own work, never store secrets, and stop instead of retrying a failing approach forever.
 - **13 reusable skills** — planning, debugging, code review, design, verification, checkpoints and more. Agents load only the skill a task needs.
 - **A Brain folder** — a plain folder of notes (`YapBrain`, or `YapVault` if you use Obsidian). Yap fills in `Rules/About me.md` during setup. Your agent reads the Brain on the first message of every chat, before it replies, so your projects, rules and decisions carry over without being told.
 - **Obsidian, ready to open** — if you pick the Obsidian option, Yap installs Obsidian when missing, creates `YapVault`, and adds it to Obsidian's vault list. The ready screen has an **Open my Brain in Obsidian** choice.
@@ -209,6 +211,8 @@ python -m unittest discover -s tests -v
 python scripts/sanitize_report.py --repo . --strict
 python scripts/install_core.py --dry-run --profile-root ./tmp-profile --clients codex,claude --brain markdown
 ```
+
+For a manual end-to-end check on a clean Windows VM or fresh profile (UAC, winget installs, every menu screen, sign-in, Win+H, first-message memory), follow the [Fresh Windows Test Plan](docs/fresh-windows-test-plan.md).
 
 Measured evidence and limitations from the earlier release live in [docs/evidence.md](docs/evidence.md).
 
