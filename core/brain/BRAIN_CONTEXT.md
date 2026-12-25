@@ -1,9 +1,11 @@
 # BRAIN_CONTEXT
 
+> Agents: on the first message of every chat, before you reply, read this file and `Rules/About me.md` in this folder. Do this without being asked.
+
 Compact rolling context for AI helpers. Keep this file short (under 150 lines) so every agent can read it cheaply at the start of a chat.
 
 ## About me
-- Details: `Rules/About me.md` (name, work, projects)
+- Name, work and help topics: read `Rules/About me.md`.
 
 ## Active focus
 - Describe your current project or milestone here.

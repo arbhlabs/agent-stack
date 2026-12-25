@@ -26,7 +26,7 @@ In the menu:
 
 ## How memory works
 
-- Each agent's rules block includes the absolute path to your Brain folder and tells the agent to read `BRAIN_CONTEXT.md` and `Rules/About me.md` at the start of a chat.
+- Each agent's rules block includes the absolute path to your Brain folder and tells the agent to read `BRAIN_CONTEXT.md` and `Rules/About me.md` on the first message of every new chat, before it replies, even when you do not mention the Brain.
 - `BRAIN_CONTEXT.md` holds a short "About me" summary and your active focus.
 - `Rules/About me.md` is the editable profile page (name, work, help topics, agents, password manager).
 - `Playbooks/Passwords.md` and `Playbooks/when-stuck.md` give agents safe, repeatable steps.
@@ -65,6 +65,8 @@ To test in an isolated folder first:
 python .\scripts\doctor.py --profile-root .\tmp-profile --json
 .\install.ps1 -ProfileRoot .\tmp-profile -Uninstall
 ```
+
+To check a clean Windows PC or VM against exact pass criteria, follow [fresh-windows-test-plan.md](fresh-windows-test-plan.md).
 
 ## The `yap` command
 

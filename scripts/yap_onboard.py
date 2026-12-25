@@ -32,7 +32,7 @@ Edit it any time.
 START_HERE_TEMPLATE = """# Start here
 
 Your agent now knows your name and work from `Rules/About me.md`.
-It reads your Brain at the start of each chat, so you do not have to repeat yourself.
+It reads your Brain on the first message of every chat, before it replies, so you do not have to repeat yourself or tell it to read your Brain.
 
 ## Your first chat
 1. Open your agent (Yap menu → Start, or type `yap talk`).
@@ -117,8 +117,8 @@ def apply_profile(
     start_here = brain / "Projects" / "Start here.md"
     if not start_here.exists():
         examples = [
-            "- \"Read my Brain and tell me what you know about me.\"",
             "- \"Help me plan a small project step by step.\"",
+            "- \"What do you remember about me and my work?\"",
         ]
         if work:
             examples.append(f"- \"I am a {work}. Help me with my next task and ask for the details you need.\"")

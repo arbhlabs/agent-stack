@@ -3,6 +3,17 @@
 All notable changes to Yap will be documented in this file.
 Yap is the new name of the project previously published as **Agent Stack**.
 
+## [1.1.2] - 2026-12-25
+
+### Changed
+- **Agents read the Brain on the first message.** `GLOBAL_RULES.md` now starts with **First message: read the Brain before you reply.** On the first message of every new chat, before it answers, the agent opens `BRAIN_CONTEXT.md` and `Rules/About me.md` with its file-reading tool. It does this even when the user does not mention the Brain, memory, name or work, and it does not rely on another chat. The installed rule contains the real Brain paths; in Brain mode `none` the Brain lines are left out.
+- `BRAIN_CONTEXT.md`, `START_HERE.md`, the Start-here note from onboarding and the Freebuff project rules now say the same thing. The first-chat example asks a normal question instead of telling the user to ask the agent to read the Brain.
+- README, quickstart and troubleshooting describe the new first-message rule.
+
+### Added
+- **Clean Windows test plan** (`docs/fresh-windows-test-plan.md`): clean VM and fresh-profile options, steps 0–14 with exact commands and pass criteria (baseline, UAC, TUI screens, winget installs, sign-in, Win+H voice, first-message memory, Brain edit, password safety, re-run, uninstall), evidence commands and a result log.
+- Regression assertions that the installed rules include the first-message line and Brain paths, and that Brain mode `none` removes them.
+
 ## [1.1.1] - 2026-12-23
 
 ### Fixed

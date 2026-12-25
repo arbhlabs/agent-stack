@@ -23,7 +23,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from core import checkpoint_engine  # noqa: E402
 
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 MARKER_START = "<!-- YAP:START -->"
 MARKER_END = "<!-- YAP:END -->"
 # Markers written by the earlier "Agent Stack" name. Install cleans them up so
@@ -269,11 +269,7 @@ def _install_rules(
 ) -> bool:
     rule_text = (REPO_ROOT / "core" / "rules" / "GLOBAL_RULES.md").read_text(encoding="utf-8")
     if brain_path:
-        brain_line = (
-            f"- **Brain folder:** `{brain_path}`. Read `BRAIN_CONTEXT.md` there at the start of every chat, "
-            "and `Rules/About me.md` to know the user."
-        )
-        rule_text = rule_text.replace("- **Brain folder:** {{BRAIN_PATH}}", brain_line)
+        rule_text = rule_text.replace("{{BRAIN_PATH}}", str(brain_path))
     else:
         rule_text = "\n".join(
             line for line in rule_text.splitlines() if "{{BRAIN_PATH}}" not in line

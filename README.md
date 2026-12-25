@@ -43,12 +43,12 @@ That's it. From then on, type `yap` in any PowerShell window to open the menu ag
 On first run Yap asks three short questions and saves the answers on your PC in the Brain folder:
 
 - `Rules/About me.md` — your name, work, what you want help with, your agents, your password manager.
-- `BRAIN_CONTEXT.md` — a short summary your agent reads at the start of every chat.
+- `BRAIN_CONTEXT.md` — a short summary your agent reads on the first message of every chat.
 - `Projects/Start here.md` — first things to try.
 
-Every agent gets a rule that points to your Brain folder and `Rules/About me.md`. So a new chat can start with:
+Every agent gets one strong rule: on the first message of every new chat, before it replies, it opens `BRAIN_CONTEXT.md` and `Rules/About me.md` in your Brain folder. You do not need to tell it to read your Brain. So a new chat can start with a normal question:
 
-> "Read my Brain and tell me what you know about me. Then help me with …"
+> "Help me plan my next task and ask for the details you need."
 
 **To change what the agent knows:** open `YapBrain` (or `YapVault` in Obsidian) and edit `Rules/About me.md`. Changes apply to the next chat.
 
@@ -90,7 +90,7 @@ Yap ticks **both** by default. Try each one on a real task and use the one you l
 - **The agent app itself** — installs Codex and/or Claude Code (and Freebuff if selected), including Node.js when needed.
 - **A shared rulebook** — every agent gets the same short rules: stay concise, check its own work, never store secrets, and stop instead of retrying a failing approach forever.
 - **13 reusable skills** — planning, debugging, code review, design, verification, checkpoints and more. Agents load only the skill a task needs.
-- **A Brain folder** — a plain folder of notes (`YapBrain`, or `YapVault` if you use Obsidian). Yap fills in `Rules/About me.md` during setup. Your agent reads the Brain at the start of each chat, so your projects, rules and decisions carry over.
+- **A Brain folder** — a plain folder of notes (`YapBrain`, or `YapVault` if you use Obsidian). Yap fills in `Rules/About me.md` during setup. Your agent reads the Brain on the first message of every chat, before it replies, so your projects, rules and decisions carry over without being told.
 - **Obsidian, ready to open** — if you pick the Obsidian option, Yap installs Obsidian when missing, creates `YapVault`, and adds it to Obsidian's vault list. The ready screen has an **Open my Brain in Obsidian** choice.
 - **Password help (optional)** — Yap never saves passwords in the Brain. If you keep the Password helper on, Yap uses your existing password manager (Bitwarden, 1Password or KeePassXC) or installs free **Bitwarden**, and writes safe password steps to `Playbooks/Passwords.md`.
 - **Sign-in help** — the ready screen checks whether each agent is signed in and walks you through the browser sign-in (Google, Microsoft or email).
@@ -199,7 +199,7 @@ yap/
   adapters/                Per-client metadata and hook bridges
   tests/                   Unit tests (install, rollback, uninstall, checkpoint, TUI, setup)
   demo/                    Original v0.1.0 launch reel assets (historical, under the old name)
-  docs/                    Architecture, compatibility, quickstart, evidence, privacy, troubleshooting
+  docs/                    Architecture, compatibility, quickstart, fresh-Windows test plan, evidence, privacy, troubleshooting
 ```
 
 ### Tests and checks
@@ -220,5 +220,5 @@ Re-running the one-line command cleans the old rule block and writes the new one
 ## More docs
 
 - [Quick Start](docs/quickstart.md) · [Architecture](docs/architecture.md) · [Compatibility](docs/compatibility.md)
-- [Freebuff Setup](docs/freebuff.md) · [Evidence & Limitations](docs/evidence.md) · [Troubleshooting](docs/troubleshooting.md) · [Privacy](docs/privacy.md)
+- [Freebuff Setup](docs/freebuff.md) · [Fresh Windows Test Plan](docs/fresh-windows-test-plan.md) · [Evidence & Limitations](docs/evidence.md) · [Troubleshooting](docs/troubleshooting.md) · [Privacy](docs/privacy.md)
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)

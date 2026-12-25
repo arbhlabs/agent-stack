@@ -37,6 +37,10 @@ class TestMemoryAndOnboarding(unittest.TestCase):
                 self.assertIn("Brain folder:", text)
                 self.assertIn(str(brain), text)
                 self.assertIn("About me.md", text)
+                self.assertIn("First message: read the Brain before you reply.", text)
+                self.assertIn("before you answer it", text)
+                self.assertIn(f"{brain}/BRAIN_CONTEXT.md", text)
+                self.assertIn(f"{brain}/Rules/About me.md", text)
                 self.assertIn("Never ask the user to paste a password", text)
                 self.assertNotIn("{{BRAIN_PATH}}", text)
             second = install_core.run_install(
@@ -56,6 +60,7 @@ class TestMemoryAndOnboarding(unittest.TestCase):
             text = (home / ".codex" / "AGENTS.md").read_text(encoding="utf-8")
             self.assertNotIn("{{BRAIN_PATH}}", text)
             self.assertNotIn("Brain folder:", text)
+            self.assertNotIn("First message: read the Brain", text)
 
     def test_apply_profile_writes_about_and_context(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -83,6 +88,10 @@ class TestMemoryAndOnboarding(unittest.TestCase):
             start = (brain / "Projects" / "Start here.md").read_text(encoding="utf-8")
             self.assertIn("Win+H", start)
             self.assertIn("Mechanical engineer", start)
+            self.assertIn("first message", start)
+            self.assertNotIn("Read my Brain", start)
+            context_template = (brain / "BRAIN_CONTEXT.md").read_text(encoding="utf-8")
+            self.assertIn("on the first message of every chat", context_template.lower())
 
             # A later edit to About me is not overwritten by a second context pass.
             (brain / "BRAIN_CONTEXT.md").write_text(context + "\nMy own note.\n", encoding="utf-8")
@@ -163,7 +172,7 @@ class TestMemoryAndOnboarding(unittest.TestCase):
             self.assertIsNotNone(found)
             self.assertEqual(found["label"], "Bitwarden")
             plan = yap_setup.build_plan(["codex"], "markdown", home)
-            self.assertEqual(plan["version"], "1.1.1")
+            self.assertEqual(plan["version"], "1.1.2")
             self.assertEqual(plan["options"]["password_manager"], "Bitwarden")
             self.assertFalse(plan["options"]["obsidian_installed"])
 

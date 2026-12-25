@@ -224,7 +224,7 @@ class TestYapTui(unittest.TestCase):
             )
             self.assertEqual(proc.returncode, 0, proc.stderr)
             plan = json.loads(proc.stdout)
-            self.assertEqual(plan["version"], "1.1.1")
+            self.assertEqual(plan["version"], "1.1.2")
             self.assertEqual(plan["clients"], ["codex", "claude"])
             self.assertTrue(plan["brain_dir"].endswith("YapBrain"))
             self.assertEqual([s["client"] for s in plan["steps"] if s["kind"] == "app"], ["codex", "claude"])
@@ -233,7 +233,7 @@ class TestYapTui(unittest.TestCase):
             [sys.executable, str(ROOT / "scripts" / "yap.py"), "version"], capture_output=True, text=True
         )
         self.assertEqual(version.returncode, 0)
-        self.assertIn("1.1.1", version.stdout)
+        self.assertIn("1.1.2", version.stdout)
 
     def test_setup_plan_and_dry_run_install(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

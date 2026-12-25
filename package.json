@@ -1,6 +1,6 @@
 {
   "name": "yap",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "private": true,
   "description": "One command to set up an AI agent you can talk to - Codex, Claude Code, Freebuff, Copilot and Antigravity - with shared skills, Brain memory, checkpoints and guardrails.",
   "license": "MIT",

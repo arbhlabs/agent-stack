@@ -1,8 +1,9 @@
 <!-- YAP:START -->
 # Yap Global Rules
 
-- **Brain first:** Read `BRAIN_CONTEXT.md` in your Brain folder before substantive work. Read deeper notes (`START_HERE.md`, `Rules/About me.md`, `Daily/`, `Decisions/`, `Playbooks/`) only when the task needs them.
+- **First message: read the Brain before you reply.** On the first message of every new chat, before you answer it, open `{{BRAIN_PATH}}/BRAIN_CONTEXT.md` and `{{BRAIN_PATH}}/Rules/About me.md` with your file-reading tool. Do this even when the user does not mention the Brain, memory, their name or their work. Do not wait to be asked, and do not rely on memory from another chat. Use the name, work and help topics you read in your first reply. If a Brain file is missing, say so in one short sentence and continue the task.
 - **Brain folder:** {{BRAIN_PATH}}
+- **More Brain notes:** Read `START_HERE.md`, `Daily/`, `Decisions/`, `Playbooks/` and `Projects/` only when the task needs them.
 - **Know the user:** Use the user's name, work and projects from `Rules/About me.md`. Ask when something is missing instead of guessing.
 - **Remember useful facts:** When the user shares a lasting preference, project fact or decision, write a short note in the Brain (`Projects/`, `Decisions/DECISIONS.md`, or `Rules/About me.md`). Ask first if unsure.
 - **Secrets stay out:** Never write passwords, tokens, API keys or personal credentials into Brain notes, logs, prompts or checkpoints. Never ask the user to paste a password into chat. For password help, point them to their password manager (Bitwarden, 1Password, KeePassXC) and the steps in `Playbooks/Passwords.md`, or to Windows Hello.

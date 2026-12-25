@@ -1,10 +1,10 @@
 # Start Here
 
 This Markdown Brain works in **Obsidian** or any plain text editor.
-Your agents read it at the start of a chat, so they remember you and your work.
+Your agents read it on the first message of every chat, before they reply, so they remember you and your work without being told.
 
 ## Layout
-- `BRAIN_CONTEXT.md` — compact summary loaded at session start.
+- `BRAIN_CONTEXT.md` — compact summary the agent reads on the first message of every chat.
 - `Rules/About me.md` — your name, work and what you want help with. Edit it any time.
 - `Rules/` — standing rules that apply across tasks.
 - `Daily/` — short daily logs (`YYYY-MM-DD.md`).
@@ -16,7 +16,7 @@ Your agents read it at the start of a chat, so they remember you and your work.
 ## First chat
 1. Open your agent (use the Yap menu or type `yap talk`).
 2. Press **Win+H**, talk, and press **Enter** to send.
-3. Try: "Read my Brain folders and tell me what you know about me. Then help me with ..."
+3. Type any question. The agent reads your Brain first, so you do not need to explain who you are or tell it to read your Brain. For example: "Help me plan my next task and ask for the details you need."
 
 ## Conventions
 - Plain Markdown first; wiki links (`[[START_HERE]]`) are optional convenience links.

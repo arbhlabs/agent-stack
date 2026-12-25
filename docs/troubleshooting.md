@@ -28,8 +28,8 @@ The bootstrapper installs Python 3.10+ with `winget install -e --id Python.Pytho
 ## The agent does not remember me
 1. Open your Brain folder (`YapBrain` or `YapVault`) and check `Rules/About me.md` has your name and work.
 2. Check `BRAIN_CONTEXT.md` has your "About me" and "Active focus" lines.
-3. Check your agent's rules file (`~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`, `~/.AGENTS.md`) has a **Brain folder:** line with the correct path. If not, run the one-line command again or `yap` and install again.
-4. Start a **new chat**. Old chats keep old context.
+3. Check your agent's rules file (`~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`, `~/.AGENTS.md`) has a **First message: read the Brain before you reply.** line and a **Brain folder:** line with the correct path. If not, run the one-line command again or `yap` and install again.
+4. Start a **new chat**. Old chats keep old context and may still use old rules.
 
 ## Obsidian did not open or does not show the vault
 Open Obsidian from the Start menu. If `YapVault` is not in the vault list, choose **Open folder as vault** and pick `C:\Users\<you>\YapVault`. Yap registers the vault in `%APPDATA%\obsidian\obsidian.json` and keeps a one-time backup at `obsidian.json.yap-backup`. You can also pick **Open my Brain folder** on the ready screen and open the folder as a vault once.
